@@ -1,0 +1,401 @@
+# Send Action (Event) Examples
+
+### Prerequisites
+- Import OmniSegment SDK in your SwiftUI project.
+- Ensure that the OmniSegment is properly initialized and configured.
+
+## Complete Registration
+### Syntax and Usage
+
+- Tracking with Email:
+```swift
+import SwiftUI
+import OmniSegment
+
+private func attemptRegistration() {
+        isShowingLoader = true
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1) {
+            isShowingLoader = false
+                    
+            var event = OSGEvent.completeRegistration(label: ["email": email])
+            event.location = "RegistrationPage"
+            event.locationTitle = "SweaterApp Registration"
+            OmniSegment.trackEvent(event)
+        }
+    }
+```
+- Tracking with Registration Type:
+```swift
+import SwiftUI
+import OmniSegment
+
+private func attemptRegistration() {
+        isShowingLoader = true
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1) {
+            isShowingLoader = false
+                    
+            var event = OSGEvent.completeRegistration(label: ["regeType": regeType])
+            event.location = "RegistrationPage"
+            event.locationTitle = "SweaterApp Registration"
+            OmniSegment.trackEvent(event)
+        }
+    }
+```
+### Explanation
+- The label dictionary can include various keys like `email` or `regeType`. These keys can be customized based on the data you want to track.
+### Browsing history
+- You can find the incoming data in OmniSegment under the customer page, in the corresponding user details, and browsing history.
+
+![截圖 2023-12-27 上午11 48 49](https://github.com/beBit-tech/app-popup-ios-sdk/assets/32828379/5d2d809b-dc0c-460a-a60e-045a4617fc49)
+
+## Add To Cart
+### Syntax and Usage
+
+```swift
+Button {
+    cartManager.addToCart(product: product)
+
+    let productIdString = product.id.uuidString
+    let osgProduct = OSGProduct(id: productIdString, name: product.name)
+    osgProduct.price = product.price
+
+    var event = OSGEvent.addToCart([osgProduct])
+    event.location = "ProductList"
+    event.locationTitle = "SweaterApp"
+    OmniSegment.trackEvent(event)
+} label: {
+    Image(systemName: "plus")
+        .padding(10)
+        .foregroundColor(.white)
+        .background(.black)
+        .cornerRadius(50)
+        .padding()
+}
+
+```
+### Explanation
+- OSGProduct: Represents the product being added. It is created with the product's ID and name, and the price is set.
+- OmniSegment.trackEvent: Sends the addToCart event with the product details to OmniSegment.
+
+### Browsing history
+- You can find the incoming data in OmniSegment under the customer page, in the corresponding user details, and browsing history.
+
+![截圖 2023-12-27 下午12 00 19](https://github.com/beBit-tech/app-popup-ios-sdk/assets/32828379/e87d7c79-94e3-414e-b3c8-a9aab7e89757)
+
+## Remove from Cart
+### Syntax and Usage
+
+```swift
+Image(systemName: "trash")
+    .foregroundColor(Color(hue: 1.0, saturation: 0.89, brightness: 0.835))
+    .onTapGesture {
+        cartManager.removeFromCart(product: product)
+        
+        let productIdString = product.id.uuidString
+        let osgProduct = OSGProduct(id: productIdString, name: product.name)
+
+        let event = OSGEvent.removeFromCart([osgProduct])
+        event.location = "Cart"
+        event.locationTitle = "SweaterApp"
+        OmniSegment.trackEvent(event)
+    }
+
+
+```
+### Browsing history
+- You can find the incoming data in OmniSegment under the customer page, in the corresponding user details, and browsing history.
+
+![截圖 2023-12-27 下午12 44 22](https://github.com/beBit-tech/app-popup-ios-sdk/assets/32828379/074a21a4-8413-486b-b867-b1c6a2806589)
+
+## Product Clicks
+### Syntax and Usage
+
+```swift
+import SwiftUI
+import OmniSegment
+
+struct ProductDetailView: View {
+    var product: Product
+
+    var body: some View {
+        ScrollView {}
+        .onAppear {
+            let productIdString = product.id.uuidString
+            let osgProduct = OSGProduct(id: productIdString, name: product.name)
+            osgProduct.price = product.price
+
+            let clickEvent = OSGEvent.productClicked([osgProduct])
+            clickEvent.location = "Home"
+            clickEvent.locationTitle = "SewaterApp"
+            OmniSegment.trackEvent(clickEvent)
+        }
+        .navigationTitle(product.name)
+        .navigationBarTitleDisplayMode(.inline)
+    }
+}
+
+
+```
+### Explanation
+- OSGEvent.productClicked tracks the click event along with additional details like location and locationTitle.
+
+### Browsing history
+- You can find the incoming data in OmniSegment under the customer page, in the corresponding user details, and browsing history.
+
+![截圖 2023-12-27 下午2 59 49](https://github.com/beBit-tech/app-popup-ios-sdk/assets/32828379/864d3608-0056-4d55-8b1a-e01b36418f1a)
+
+## Add To Wishlist
+### Syntax and Usage
+
+```swift
+     Button {
+                    
+       let productIdString = product.id.uuidString
+       let osgProduct = OSGProduct(id: productIdString, name: product.name)
+       osgProduct.price = product.price
+
+       var event = OSGEvent.addToWishlist([osgProduct])
+       event.location = "ProductList"
+       event.locationTitle = "SweaterApp"
+       OmniSegment.trackEvent(event)
+                    
+                    
+    } label: {
+        Image(systemName: "heart.fill")
+         .padding(8)
+         .foregroundColor(.white)
+         .background(.black)
+         .cornerRadius(50)
+         .padding()
+    }
+```
+
+### Browsing history
+- You can find the incoming data in OmniSegment under the customer page, in the corresponding user details, and browsing history.
+
+![截圖 2023-12-27 下午3 45 12](https://github.com/beBit-tech/app-popup-ios-sdk/assets/32828379/c0a8dc98-c2b4-4e38-b526-8ea0aabeda99)
+
+## Checkout
+### Syntax and Usage
+
+```swift
+import SwiftUI
+import OmniSegment
+
+struct CartView: View {
+    @EnvironmentObject var cartManager: CartManager
+    static var hasSentCheckoutEvent = false
+
+    var body: some View {
+            ScrollView {}
+            .onAppear {
+                OmniSegment.setCurrentPage("cart")
+                
+                if !Self.hasSentCheckoutEvent {
+                    
+                    let osgProducts = cartManager.products.map { product in
+                    let osgProduct = OSGProduct(id: product.id.uuidString, name: product.name)
+                        osgProduct.price = product.price
+                        return osgProduct
+                     }
+
+                    let event = OSGEvent.checkout(osgProducts)
+                    event.location = "CartView"
+                    event.locationTitle = "SweaterApp Cart"
+                    OmniSegment.trackEvent(event)
+                                    
+                    Self.hasSentCheckoutEvent = true
+                 }
+            }
+        }
+  }
+```
+
+### Browsing history
+- You can find the incoming data in OmniSegment under the customer page, in the corresponding user details, and browsing history.
+
+![截圖 2023-12-27 下午4 26 15](https://github.com/beBit-tech/app-popup-ios-sdk/assets/32828379/57ec7f90-f3fb-4663-93de-a43cc24b2234)
+
+## Product Impressions
+### Syntax and Usage
+
+```swift
+NavigationView {
+      ScrollView {}
+        .onAppear {
+            OmniSegment.setCurrentPage("shop")
+                        
+            let osgProducts = productList.enumerated().map { (index, product) in
+            let osgProduct = OSGProduct(id: product.id.uuidString, name: product.name)
+            osgProduct.price = product.price
+            return osgProduct
+          }
+
+             let event = OSGEvent.productImpression(osgProducts)
+             event.location = "ProductListPage"
+             event.locationTitle = "SweaterApp Product List"
+             OmniSegment.trackEvent(event)
+
+          }
+```
+
+### Browsing history
+- You can find the incoming data in OmniSegment under the customer page, in the corresponding user details, and browsing history.
+
+![截圖 2023-12-27 下午6 15 11](https://github.com/beBit-tech/app-popup-ios-sdk/assets/32828379/eb24cef7-7a81-419e-b544-9a6c191f19de)
+
+## Product detail Impressions
+### Syntax and Usage
+
+```swift
+import SwiftUI
+import OmniSegment
+
+struct ProductDetailView: View {
+    var product: Product
+ 
+    var body: some View {
+        ScrollView {}
+        .onAppear {
+            let productIdString = product.id.uuidString
+            let osgProduct = OSGProduct(id: productIdString, name: product.name)
+            osgProduct.price = product.price
+
+            let viewDetailEvent = OSGEvent.productImpression([osgProduct])
+            viewDetailEvent.location = "Detail"
+            viewDetailEvent.locationTitle = "SewaterApp"
+            OmniSegment.trackEvent(viewDetailEvent)
+        }
+        .navigationTitle(product.name)
+        .navigationBarTitleDisplayMode(.inline)
+    }
+}
+
+```
+### Browsing history
+- You can find the incoming data in OmniSegment under the customer page, in the corresponding user details, and browsing history.
+
+
+<img width="898" alt="截圖 2023-12-27 下午6 47 58" src="https://github.com/beBit-tech/app-popup-ios-sdk/assets/32828379/f7c1ee1d-4bb6-4cca-84f5-b2a288a8623a">
+
+## Purchases
+### Syntax and Usage
+
+```swift
+Button(action: {
+       let osgProducts = cartManager.products.map { product in
+       let osgProduct = OSGProduct(id: product.id.uuidString, name: product.name)
+       osgProduct.price = product.price
+       return osgProduct
+   }
+
+       let transactionId = UUID().uuidString
+       let revenue = cartManager.total
+
+       var purchaseEvent = OSGEvent.purchase(transactionId, revenue: revenue, products: osgProducts)
+       purchaseEvent.location = "CartView"
+       purchaseEvent.locationTitle = "SweaterApp Cart"
+                                    
+       OmniSegment.trackEvent(purchaseEvent)
+    }) {
+       Text("Purchase")
+          .font(.headline)
+          .foregroundColor(.white)
+          .padding()
+          .frame(minWidth: 0, maxWidth: .infinity)
+          .background(Color.green)
+          .cornerRadius(10)
+          .shadow(radius: 5)
+     }
+
+
+```
+### Browsing history
+- You can find the incoming data in OmniSegment under the customer page, in the corresponding user details, and browsing history.
+
+<img width="897" alt="截圖 2023-12-27 下午7 03 41" src="https://github.com/beBit-tech/app-popup-ios-sdk/assets/32828379/3208cb98-d173-4ed6-a18b-1a0ed7f4883c">
+
+## Refund
+### Syntax and Usage
+
+```swift
+Button(action: {
+       let osgProducts = cartManager.products.map { product in
+       let osgProduct = OSGProduct(id: product.id.uuidString, name: product.name)
+           osgProduct.price = product.price
+           return osgProduct
+          }
+
+        let transactionId = UUID().uuidString
+        let revenue = cartManager.total
+
+        let refundEvent = OSGEvent.refund(transactionId, revenue: revenue, products: osgProducts)
+        refundEvent.location = "CartView"
+        refundEvent.locationTitle = "SweaterApp Cart"
+                            
+        OmniSegment.trackEvent(refundEvent)
+       }) {
+          Text("Refund")
+             .font(.headline)
+             .foregroundColor(.white)
+             .padding()
+             .frame(minWidth: 0, maxWidth: .infinity)
+             .background(Color.red)
+             .cornerRadius(10)
+             .shadow(radius: 5)
+          }
+```
+### Browsing history
+- You can find the incoming data in OmniSegment under the customer page, in the corresponding user details, and browsing history.
+
+<img width="895" alt="截圖 2024-01-02 下午5 03 30" src="https://github.com/beBit-tech/app-popup-ios-sdk/assets/32828379/fe063126-7266-4067-b63b-3e9926b1e474">
+
+## Submit a search
+### Syntax and Usage
+
+```swift
+TextField("Search...", text: $searchQuery, onCommit: {
+
+     let event = OSGEvent.search(label: ["search_string": searchQuery])
+     event.location = "ProductListPage"
+     event.locationTitle = "SweaterApp Product List"
+     OmniSegment.trackEvent(event)
+   })
+     .padding(8)
+     .background(Color.white)
+     .cornerRadius(10)
+     .overlay(
+         RoundedRectangle(cornerRadius: 10)
+          .stroke(Color.gray, lineWidth: 1)
+      )
+       .padding(.horizontal, 10)
+```
+
+### Browsing history
+- You can find the incoming data in OmniSegment under the customer page, in the corresponding user details, and browsing history.
+
+
+<img width="894" alt="截圖 2024-01-02 下午5 13 31" src="https://github.com/beBit-tech/app-popup-ios-sdk/assets/32828379/816dfd40-a69d-41ca-abd1-724199467b99">
+
+## Custom Event
+### Syntax and Usage
+
+```swift
+ToolbarItem(placement: .navigationBarTrailing) {
+    Button(action: {
+                        
+      let cutomEvent = OSGEvent.custom(action: "SubscriptionEmail", value: "renee.wei@bebit-tech.com")
+      cutomEvent.location = "CartView"
+      cutomEvent.locationTitle = "SweaterApp Cart"
+                        
+      OmniSegment.trackEvent(cutomEvent)
+    }) {
+       Image(systemName: "bell")
+         .imageScale(.large)
+     }
+   }
+```
+### Browsing history
+- You can find the incoming data in OmniSegment under the customer page, in the corresponding user details, and browsing history.
+
+<img width="892" alt="截圖 2024-01-02 下午5 27 52" src="https://github.com/beBit-tech/app-popup-ios-sdk/assets/32828379/e894c23c-132d-4c3e-8094-3146eb2301e1">
