@@ -1,4 +1,3 @@
-# Send Action (Event) Examples
 
 ### Prerequisites
 - Import OmniSegment SDK in your SwiftUI project.
