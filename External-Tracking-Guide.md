@@ -31,7 +31,10 @@ Remember to encode destination_url
 
 舉例：可以對 OmniSegment 發送的每則推播訊息，設定使用者點擊推播後，進入特定的 APP 頁面或顯示指定的圖片網址等等。
 
-<meta charset="utf-8"><b style="font-weight:normal;" id="docs-internal-guid-da5d0bfd-7fff-f374-0e41-910d57c7fed5"><h1 dir="ltr" style="line-height:1.38;margin-top:20pt;margin-bottom:6pt;"><span style="font-size:20pt;font-family:Arial,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;white-space:pre-wrap;">設定方式：</span></h1><p dir="ltr" style="line-height:1.38;margin-top:0pt;margin-bottom:0pt;"><span style="font-size:13.999999999999998pt;font-family:Arial,sans-serif;color:#999999;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;white-space:pre-wrap;">Step.1 進入 OmniSegment 設定/推播/key設定頁面</span><span style="font-size:11pt;font-family:Arial,sans-serif;color:#999999;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;white-space:pre-wrap;"><br /><br /></span></p><p dir="ltr" style="line-height:1.38;margin-top:0pt;margin-bottom:0pt;"><span style="font-size:11pt;font-family:Arial,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;white-space:pre-wrap;">舉例：預計新增以下兩個 key，並分別填入設定頁中</span><span style="font-size:11pt;font-family:Arial,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;white-space:pre-wrap;"><br /><br /></span></p><div dir="ltr" style="margin-left:0pt;" align="left">
+設定方式：
+Step.1 進入 OmniSegment 設定/推播/key設定頁面
+舉例：預計新增以下兩個 key，並分別填入設定頁中
+
 Key | name
 -- | --
 key=action | name=行為
