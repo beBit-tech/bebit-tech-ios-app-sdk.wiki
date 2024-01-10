@@ -1,4 +1,4 @@
-# Track events
+
 
 Each Event contains bundleId, bundleVersion, appName, deviceId, with the following default values:
 
