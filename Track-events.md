@@ -1,5 +1,4 @@
 
-
 Each Event contains bundleId, bundleVersion, appName, deviceId, with the following default values:
 
 | Key           | Default Value                         |
@@ -41,6 +40,7 @@ let customEvent = OSGEvent.custom(action: "...", value: "...")
 
 | Event Name            | Static function                                                                |
 | --------------------- | ------------------------------------------------------------------------------ |
+| App Open              | appOpen()                                                                      |
 | Product Impression    | productImpression(\_ products: `[OSGProduct]`)                                 |
 | Product Click         | productClicked(\_ products: `[OSGProduct]`)                                    |
 | Add to Cart           | addToCart(\_ products: `[OSGProduct]`)                                         |
