@@ -39,20 +39,20 @@ let customEvent = OSGEvent.custom(action: "...", value: "...")
 
 #### Build-in events
 
-| Event Name            | Static function                                                                |
-| --------------------- | ------------------------------------------------------------------------------ |
-| App Open              | appOpen()                                                                      |
-| App Unsubscribe       | appUnsubscribe()                                                               |
-| Product Impression    | productImpression(\_ products: `[OSGProduct]`)                                 |
-| Product Click         | productClicked(\_ products: `[OSGProduct]`)                                    |
-| Add to Cart           | addToCart(\_ products: `[OSGProduct]`)                                         |
-| Remove from Cart      | removeFromCart(\_ products: `[OSGProduct]`)                                    |
-| Checkout              | checkout(\_ products: `[OSGProduct]`)                                          |
-| Purchase              | purchase(\_ transactionId: `String`, revenue: `Int`, products: `[OSGProduct]`) |
-| Refund                | refund(\_ transactionId: `String`, revenue: `Int`, products: `[OSGProduct]`)   |
-| Complete Registration | completeRegistration(label: `[String: Any]`) `email, regType is accepted`      |
-| Search                | search(label: `[String: Any]`) `search_string is accepted`                     |
-| Custom Event          | custom(action: `String`, value: `String`)                                      |
+| Event Name            | Static function                                                                |Recommended Calling Time |Description|  
+| --------------------- | ------------------------------------------------------------------------------ |------------------------|----------|
+| App Open              | appOpen()                                                                      |When the app is launched|Used for recording the FCM (Firebase Cloud Messaging) token upon app launch. This event is typically triggered every time the app is opened by the user.|
+| App Unsubscribe       | appUnsubscribe()                                                               |At user logout|Unsubscribes the user from push notifications. |
+| Product Impression    | productImpression(\_ products: `[OSGProduct]`)                                 |||
+| Product Click         | productClicked(\_ products: `[OSGProduct]`)                                    |||
+| Add to Cart           | addToCart(\_ products: `[OSGProduct]`)                                         |||
+| Remove from Cart      | removeFromCart(\_ products: `[OSGProduct]`)                                    |||
+| Checkout              | checkout(\_ products: `[OSGProduct]`)                                          |||
+| Purchase              | purchase(\_ transactionId: `String`, revenue: `Int`, products: `[OSGProduct]`) |||
+| Refund                | refund(\_ transactionId: `String`, revenue: `Int`, products: `[OSGProduct]`)   |||
+| Complete Registration | completeRegistration(label: `[String: Any]`) `email, regType is accepted`      |||
+| Search                | search(label: `[String: Any]`) `search_string is accepted`                     |||
+| Custom Event          | custom(action: `String`, value: `String`)                                      |||
 
 #### Event Properties
 
