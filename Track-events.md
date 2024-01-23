@@ -1,4 +1,5 @@
 
+
 Each Event contains bundleId, bundleVersion, appName, deviceId, with the following default values:
 
 | Key           | Default Value                         |
@@ -41,6 +42,7 @@ let customEvent = OSGEvent.custom(action: "...", value: "...")
 | Event Name            | Static function                                                                |
 | --------------------- | ------------------------------------------------------------------------------ |
 | App Open              | appOpen()                                                                      |
+| App Unsubscribe       | appUnsubscribe()                                                               |
 | Product Impression    | productImpression(\_ products: `[OSGProduct]`)                                 |
 | Product Click         | productClicked(\_ products: `[OSGProduct]`)                                    |
 | Add to Cart           | addToCart(\_ products: `[OSGProduct]`)                                         |
@@ -62,7 +64,7 @@ let customEvent = OSGEvent.custom(action: "...", value: "...")
 | bundleVersion         | String        | Bundle Version. If not set, will use default value |
 | appName               | String        | App Name. If not set, will use default value       |
 | source                | String        | Enum `web` or `app`, default is `app`              |
-| location              | String?       | The page key where the event is triggered，If a page view event follows a tracking link event, the `location` parameter needs to be updated accordingly       |
+| location              | String?       | The page key where the event is triggered.         |
 | locationTitle         | String?       | The page title where the event is triggered.       |
 | products              | [OSGProduct]? | The products related to the event.                 |
 | currencyCode          | String?       | The transaction currency code.                     |
