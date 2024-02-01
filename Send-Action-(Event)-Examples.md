@@ -377,6 +377,9 @@ TextField("Search...", text: $searchQuery, onCommit: {
 <img width="894" alt="截圖 2024-01-02 下午5 13 31" src="https://github.com/beBit-tech/app-popup-ios-sdk/assets/32828379/816dfd40-a69d-41ca-abd1-724199467b99">
 
 ## Custom Event
+
+Please ensure the custom event predefined in OmniSegment as per the guidelines on their [Custom Event documentation](https://github.com/omnitag/omnitag/wiki/%E8%87%AA%E5%AE%9A%E7%BE%A9%E4%BA%8B%E4%BB%B6-Custom-Event)
+
 ### Syntax and Usage
 
 ```swift
