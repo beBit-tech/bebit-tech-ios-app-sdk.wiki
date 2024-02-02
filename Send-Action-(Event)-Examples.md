@@ -243,6 +243,28 @@ NavigationView {
 
 ![截圖 2023-12-27 下午6 15 11](https://github.com/beBit-tech/app-popup-ios-sdk/assets/32828379/eb24cef7-7a81-419e-b544-9a6c191f19de)
 
+For pages without products, create a product impression event using an empty OSGProduct list to track page views, ensuring complete user engagement analytics.
+
+### Syntax and Usage
+
+```swift
+// Create an empty list of OSGProduct objects
+List<OSGProduct> osgProducts = new ArrayList<>();
+
+// Create a product impression event with the empty product list
+OSGEvent event = OSGEvent.productImpression(osgProducts);
+
+event.locationTitle = "Pokémon";
+event.location = "app://productList";
+
+OmniSegment.trackEvent(event);
+```
+### Browsing history
+- You can find the incoming data in OmniSegment under the customer page, in the corresponding user details, and browsing history.
+
+![截圖 2024-02-02 下午12 18 38](https://github.com/beBit-tech/bebit-tech-ios-app-sdk/assets/32828379/1dc7e70a-ff6d-47b7-b675-2a1d16a05bc3)
+
+
 ## Product detail Impressions
 ### Syntax and Usage
 
