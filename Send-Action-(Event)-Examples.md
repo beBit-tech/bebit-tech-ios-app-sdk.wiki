@@ -243,7 +243,7 @@ NavigationView {
 
 ![截圖 2023-12-27 下午6 15 11](https://github.com/beBit-tech/app-popup-ios-sdk/assets/32828379/eb24cef7-7a81-419e-b544-9a6c191f19de)
 
-For pages without products, create a product impression event using an empty OSGProduct list to track page views, ensuring complete user engagement analytics.
+#### For pages without products, create a product impression event using an empty OSGProduct list to track page views, ensuring complete user engagement analytics.
 
 ### Syntax and Usage
 
