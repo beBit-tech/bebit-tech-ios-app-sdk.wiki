@@ -378,7 +378,7 @@ TextField("Search...", text: $searchQuery, onCommit: {
 
 ## Custom Event
 
-Please ensure the custom event predefined in OmniSegment as per the guidelines on their [Custom Event documentation](https://github.com/omnitag/omnitag/wiki/%E8%87%AA%E5%AE%9A%E7%BE%A9%E4%BA%8B%E4%BB%B6-Custom-Event)
+Please ensure the custom event predefined in OmniSegment as per the guidelines on [Custom Event documentation](https://github.com/omnitag/omnitag/wiki/%E8%87%AA%E5%AE%9A%E7%BE%A9%E4%BA%8B%E4%BB%B6-Custom-Event)
 
 ### Syntax and Usage
 
