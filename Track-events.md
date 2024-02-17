@@ -11,6 +11,9 @@ Each Event contains bundleId, bundleVersion, appName, deviceId, with the followi
 
 you have the option to override the default values for bundleId, bundleVersion, appName, and deviceId. By default, these are set as follows:
 
+> [!NOTE]
+> It's important to override these values only once. After setting them, all subsequent events will utilize the provided information.
+
 ```swift
 OmniSegment.setBundleId("bundleId")
 OmniSegment.setBundleVersion("bundleVersion")
