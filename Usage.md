@@ -16,11 +16,17 @@ OmniSegment.logout()
 
 ## Set Current Page
 
-When the user enters a new page, you need to provide the page key to the sdk, so that the sdk can use it to determine whether to display a popup.
+To ensure the OmniSegment SDK properly manages pop-up displays, it's essential to update the current page context. Each time a user navigates to a new page within your app, invoke the following method with a predefined page_key:
 
 ```swift
 OmniSegment.setCurrentPage("page_key")
 ```
+
+This page_key serves as an identifier for the SDK to make decisions about displaying pop-ups. It should be defined in advance and triggered upon each page entry. The page_key is flexible and can be in either English or Chinese.
+
+> [!IMPORTANT]
+> The implementation of this function is crucial for the app's pop-up triggering mechanism. Ensure that setCurrentPage is called every time a user enters a new page to maintain accurate and effective pop-up management.
+
 
 ## Set Firebase Cloud Messaging Token
 
