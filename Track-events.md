@@ -18,7 +18,15 @@ OmniSegment.setAppName("appName")
 OmniSegment.setDeviceId("deviceId")
 ```
 
-> Note: Manually setting these values will override the SDK's default configuration.
+
+
+> [!NOTE]
+> Manually setting these values will override the SDK's default configuration. 
+
+> [!IMPORTANT]
+> In our system, deviceId is referred to as cid. Before a user logs in, cid is used to ensure that all events triggered by the user are recorded in our system. This is particularly useful for maintaining user event tracking continuity prior to authentication.
+
+
 
 
 
