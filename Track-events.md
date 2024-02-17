@@ -7,9 +7,9 @@ Each Event contains bundleId, bundleVersion, appName, deviceId, with the followi
 | bundleId      | Bundle Identifier                     |
 | bundleVersion | CFBundleShortVersionString            |
 | appName       | CFBundleDisplayName (or CFBundleName) |
-| deviceId      | IDFA (or "${IDFV}-IDFV")              |
+| deviceId      | Generated from IDFA, with a fallback to a combination of IDFV and "-IDFV" if IDFA is unavailable.|
 
-You can set these values by yourself:
+you have the option to override the default values for bundleId, bundleVersion, appName, and deviceId. By default, these are set as follows:
 
 ```swift
 OmniSegment.setBundleId("bundleId")
@@ -18,7 +18,9 @@ OmniSegment.setAppName("appName")
 OmniSegment.setDeviceId("deviceId")
 ```
 
-> Note: Setting these values will override the default values.
+> Note: Manually setting these values will override the SDK's default configuration.
+
+
 
 ### Track event
 
