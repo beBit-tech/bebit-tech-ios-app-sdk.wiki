@@ -41,6 +41,12 @@ let fcmToken = Messaging.messaging().fcmToken
 OmniSegment.setFCMToken(fcmToken)
 ```
 
+After setting the FCM Token with setFCMToken, it's important to trigger an appOpen() event to send this information to the OmniSegment system. This ensures the SDK is fully configured to utilize the FCM Token for push notifications and data recording.
+
+> [!IMPORTANT]
+> The appOpen() event is essential for completing the setup. Make sure to call it following the FCM Token configuration to ensure the OmniSegment system receives the necessary information.
+
+
 ## Enable debug logs
 
 To enable debug logs, add the following code to your application delegate (or scene delegate):
