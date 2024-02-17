@@ -42,3 +42,18 @@ To enable debug logs, add the following code to your application delegate (or sc
 ```swift
 OmniSegment.enableDebugLogs()
 ```
+
+## Integrate OmniSegment SDK with webview pages
+Add the addOmniSegmentContentController to the WKWebViewConfiguration. This ensures that events within webview pages are tracked by the SDK.
+
+```swift
+func makeUIView(context: Context) -> WKWebView {
+    let webViewConfiguration = WKWebViewConfiguration()
+    webViewConfiguration.addOmniSegmentContentController()
+
+    let webView = WKWebView(frame: .zero, configuration: webViewConfiguration)
+    return webView
+}
+
+``` 
+This step is essential for apps with webview pages, allowing for unified event tracking within the SDK.
