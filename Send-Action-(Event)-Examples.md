@@ -12,7 +12,7 @@ import OmniSegmentKit
 class AppDelegate: NSObject, UIApplicationDelegate {
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey : Any]? = nil) -> Bool {
 
-        OmniSegment.initialize("b9d28fce-f03f-4027-a7d5-088f4e7918d0", tid: "OA-4aa13903")
+        OmniSegment.initialize("xxxxxx-xxxx-xxxxx-xxxx-xxxxxx", tid: "OA-xxxxxx")
         OmniSegment.enableDebugLogs()
         OmniSegment.setAppName("test app name")
         OmniSegment.setBundleId("test bundle id")
