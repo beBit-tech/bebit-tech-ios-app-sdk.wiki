@@ -3,6 +3,55 @@
 - Import OmniSegment SDK in your SwiftUI project.
 - Ensure that the OmniSegment is properly initialized and configured.
 
+## App Open
+### Syntax and Usage
+```swift
+import UIKit
+import OmniSegmentKit
+
+class AppDelegate: NSObject, UIApplicationDelegate {
+    func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey : Any]? = nil) -> Bool {
+
+        OmniSegment.initialize("b9d28fce-f03f-4027-a7d5-088f4e7918d0", tid: "OA-4aa13903")
+        OmniSegment.enableDebugLogs()
+        OmniSegment.setAppName("test app name")
+        OmniSegment.setBundleId("test bundle id")
+        OmniSegment.setBundleVersion("test bundle version")
+        OmniSegment.setDeviceId("test device id")
+        OmniSegment.setFCMToken("test fcm token")
+        OmniSegment.trackEvent(OSGEvent.appOpen())
+
+        return true
+    }
+}
+
+```
+### Browsing history
+- You can find the incoming data in OmniSegment under the customer page, in the corresponding user details, and browsing history.
+
+<img width="893" alt="截圖 2024-02-19 晚上7 42 58" src="https://github.com/beBit-tech/bebit-tech-ios-app-sdk/assets/32828379/5c52fb4c-099a-4e46-b2a5-fc19522830e8">
+
+## App Unsubscribe
+### Syntax and Usage
+```swift
+private func attemptLogout() {
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1) {
+
+            OmniSegment.logout()
+            let appUnsubscribe = OSGEvent.appUnsubscribe()
+            appUnsubscribe.location = "Home"
+            appUnsubscribe.locationTitle = "SewaterApp"
+            OmniSegment.trackEvent(appUnsubscribe)
+        }
+    }
+```
+### Browsing history
+- You can find the incoming data in OmniSegment under the customer page, in the corresponding user details, and browsing history.
+
+
+<img width="893" alt="截圖 2024-02-19 晚上7 45 05" src="https://github.com/beBit-tech/bebit-tech-ios-app-sdk/assets/32828379/62125b6a-015c-42b5-8853-db794de46aab">
+
+
 ## Complete Registration
 ### Syntax and Usage
 
