@@ -25,6 +25,10 @@ If you want to reset uid without logout event
 ```swift
 OmniSegment.clearUid()
 ```
+
+
+## Set WebViewLocation
+
 If you want to override the document location in webView event, you can setWebViewLocation
 
 ```swift
