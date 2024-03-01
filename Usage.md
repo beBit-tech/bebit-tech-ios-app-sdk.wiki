@@ -26,7 +26,6 @@ If you want to reset uid without logout event
 OmniSegment.clearUid()
 ```
 
-
 ## Set WebViewLocation
 
 If you want to override the document location in webView event, you can setWebViewLocation
@@ -47,6 +46,13 @@ To ensure the OmniSegment SDK properly manages pop-up displays, it's essential t
 
 ```swift
 OmniSegment.setCurrentPage("page_key")
+```
+
+## Set popup redirect callback
+
+To use your own callback function to handle the redirect url behavior on popup button
+```swift
+OmniSegment.setPopupRedirectCallback(_ callback: @escaping (String) -> Void)
 ```
 
 This page_key serves as an identifier for the SDK to make decisions about displaying pop-ups. It should be defined in advance and triggered upon each page entry. The page_key is flexible and can be in either English or Chinese.
