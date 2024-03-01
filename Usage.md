@@ -26,18 +26,24 @@ If you want to reset uid without logout event
 OmniSegment.clearUid()
 ```
 
-## Set WebViewLocation
+## Managing WebView Document Location
 
-If you want to override the document location in webView event, you can setWebViewLocation
+To customize the document location reported in WebView events, use the setWebViewLocation method provided by OmniSegment SDK. This allows for overriding the default document location with a specified string.
 
-```swift
+```java
 OmniSegment.setWebViewLocation("location")
-
 ```
-After setWebViewLocation, If you want to use the document location in webView event, you can resetWebViewLocation
+After setting a custom document location, you may wish to revert to using the default document location in WebView events. Achieve this by invoking the resetWebViewLocation method.
 
-```swift
+```java
 OmniSegment.resetWebViewLocation()
+```
+
+## Setting Up Popup Redirect Callbacks
+To set a popup redirect callback, follow:
+
+```java
+OmniSegmentSDK.setPopupRedirectCallback(redirectCallback)
 ```
 
 ## Set Current Page
