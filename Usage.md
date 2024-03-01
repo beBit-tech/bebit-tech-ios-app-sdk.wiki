@@ -43,7 +43,7 @@ OmniSegment.resetWebViewLocation()
 To set a popup redirect callback, follow:
 
 ```swift
-OmniSegmentSDK.setPopupRedirectCallback(redirectCallback)
+OmniSegment.setPopupRedirectCallback(redirectCallback)
 ```
 
 ## Set Current Page
