@@ -39,6 +39,13 @@ After setting a custom document location, you may wish to revert to using the de
 OmniSegment.resetWebViewLocation()
 ```
 
+## Set popup redirect callback
+
+To use your own callback function to handle the redirect url behavior on popup button
+```swift
+OmniSegment.setPopupRedirectCallback(_ callback: @escaping (String) -> Void)
+```
+
 ## Set Current Page
 
 To ensure the OmniSegment SDK properly manages pop-up displays, it's essential to update the current page context. Each time a user navigates to a new page within your app, invoke the following method with a predefined page_key:
@@ -47,12 +54,6 @@ To ensure the OmniSegment SDK properly manages pop-up displays, it's essential t
 OmniSegment.setCurrentPage("page_key")
 ```
 
-## Set popup redirect callback
-
-To use your own callback function to handle the redirect url behavior on popup button
-```swift
-OmniSegment.setPopupRedirectCallback(_ callback: @escaping (String) -> Void)
-```
 
 This page_key serves as an identifier for the SDK to make decisions about displaying pop-ups. It should be defined in advance and triggered upon each page entry. The page_key is flexible and can be in either English or Chinese.
 
