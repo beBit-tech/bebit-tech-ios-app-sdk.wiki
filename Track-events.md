@@ -56,38 +56,38 @@ let customEvent = OSGEvent.custom(action: "...", value: "...")
 | --------------------- | ------------------------------------------------------------------------------ |------------------------|----------|
 | App Open              | appOpen()                                                                      |When the app is launched|Used for recording the FCM (Firebase Cloud Messaging) token upon app launch. This event is typically triggered every time the app is opened by the user.|
 | App Unsubscribe       | appUnsubscribe()                                                               |At user logout|Unsubscribes the user from push notifications. |
-| Product Impression    | productImpression(\_ products: `[OSGProduct]`)                                 |||
-| Product Click         | productClicked(\_ products: `[OSGProduct]`)                                    |||
-| Add to Cart           | addToCart(\_ products: `[OSGProduct]`)                                         |||
-| Remove from Cart      | removeFromCart(\_ products: `[OSGProduct]`)                                    |||
-| Checkout              | checkout(\_ products: `[OSGProduct]`)                                          |||
-| Purchase              | purchase(\_ transactionId: `String`, revenue: `Int`, products: `[OSGProduct]`) |||
-| Refund                | refund(\_ transactionId: `String`, revenue: `Int`, products: `[OSGProduct]`)   |||
+| Product Impression    | productImpression(\_ products: [`OSGProduct`](#osgproduct-properties))                                 |||
+| Product Click         | productClicked(\_ products: [`OSGProduct`](#osgproduct-properties))                                    |||
+| Add to Cart           | addToCart(\_ products: [`OSGProduct`](#osgproduct-properties))                                         |||
+| Remove from Cart      | removeFromCart(\_ products: [`OSGProduct`](#osgproduct-properties))                                    |||
+| Checkout              | checkout(\_ products: [`OSGProduct`](#osgproduct-properties))                                          |||
+| Purchase              | purchase(\_ transactionId: `String`, revenue: `Int`, products: [`OSGProduct`](#osgproduct-properties)) |||
+| Refund                | refund(\_ transactionId: `String`, revenue: `Int`, products: [`OSGProduct`](#osgproduct-properties))   |||
 | Complete Registration | completeRegistration(label: `[String: Any]`) `email, regType is accepted`      |||
 | Search                | search(label: `[String: Any]`) `search_string is accepted`                     |||
 | Custom Event          | custom(action: `String`, value: `String`)                                      |||
 
 #### Event Properties
 
-| Property Name         | Type          | Description                                        |
-| --------------------- | ------------- | -------------------------------------------------- |
-| userId                | String        | User ID. Default is the uid you set before.        |
-| deviceId              | String        | Device ID. If not set, will use default value      |
-| bundleId              | String        | Bundle ID. If not set, will use default value      |
-| bundleVersion         | String        | Bundle Version. If not set, will use default value |
-| appName               | String        | App Name. If not set, will use default value       |
-| source                | String        | Enum `web` or `app`, default is `app`              |
-| location              | String?       | The page key where the event is triggered，If a page view event follows a tracking link event, the location parameter needs to be updated accordingly        |
-| locationTitle         | String?       | The page title where the event is triggered.       |
-| products              | [OSGProduct]? | The products related to the event.                 |
-| currencyCode          | String?       | The transaction currency code.                     |
-| transactionId         | String?       | The transaction ID.                                |
-| transactionRevenue    | Int?          | The transaction revenue.                           |
-| transactionTax        | String?       | The transaction tax.                               |
-| transactionShipping   | String?       | The transaction shipping.                          |
-| transactionCouponCode | String?       | The transaction coupon.                            |
-| label                 | String?       | Dictionary of event label.                         |
-| value                 | String?       | Event value                                        |
+| Property Name         | Type          | Required  | Description                                        |
+| --------------------- | ------------- | --------- | -------------------------------------------------- |
+| userId                | String        | *Yes      | User ID. Default is the uid you set before.        |
+| deviceId              | String        |           | Device ID. If not set, will use default value      |
+| bundleId              | String        |           | Bundle ID. If not set, will use default value      |
+| bundleVersion         | String        |           | Bundle Version. If not set, will use default value |
+| appName               | String        |           | App Name. If not set, will use default value       |
+| source                | String        |           | Enum `web` or `app`, default is `app`              |
+| location              | String        |           | The page key where the event is triggered. If a page view event follows a tracking link event, the location parameter needs to be updated accordingly        |
+| locationTitle         | String        |           | The page title where the event is triggered.       |
+| products              | [OSGProduct](#osgproduct-properties)  |           | The products related to the event.                 |
+| currencyCode          | String        |           | The transaction currency code.                     |
+| transactionId         | String        |           | The transaction ID.                                |
+| transactionRevenue    | Int           |           | The transaction revenue.                           |
+| transactionTax        | String        |           | The transaction tax.                               |
+| transactionShipping   | String        |           | The transaction shipping.                          |
+| transactionCouponCode | String        |           | The transaction coupon.                            |
+| label                 | String        |           | Dictionary of event label.                         |
+| value                 | String        |           | Event value                                        |
 
 Besides, you can add custom attributes to the event:
 
@@ -101,16 +101,16 @@ exampleEvent.appendAttributes(["key1": "value1", "key2": "value2"])
 
 ##### OSGProduct Properties
 
-| Property Name | Type    | Description                                                   |
-| ------------- | ------- | ------------------------------------------------------------- |
-| id            | String  | Product ID.                                                   |
-| name          | String  | Product Name.                                                 |
-| price         | Int?    | Product Price.                                                |
-| category      | String? | Product Category.                                             |
-| brand         | String? | Product Brand. Use "," to separate multiple product brands.   |
-| quantity      | String? | Product Quantity.                                             |
-| variant       | String? | Product specifications, color, size, packaging quantity, etc. |
-| sku           | String? | Product variant sku number.                                   |
+| Property Name | Type    | Required  | Description                                                   |
+| ------------- | ------- | --------- | ------------------------------------------------------------- |
+| id            | String  | *Yes      | Product ID.                                                   |
+| name          | String  | *Yes      | Product Name.                                                 |
+| price         | Int     |           | Product Price.                                                |
+| category      | String  |           | Product Category.                                             |
+| brand         | String  |           | Product Brand. Use "," to separate multiple product brands.   |
+| quantity      | String  |           | Product Quantity.                                             |
+| variant       | String  |           | Product specifications, color, size, packaging quantity, etc. |
+| sku           | String  |           | Product variant sku number.                                   |
 
 Besides, you can add custom attributes to the event:
 
