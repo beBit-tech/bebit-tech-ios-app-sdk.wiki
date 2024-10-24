@@ -17,7 +17,7 @@ OmniSegment.logout()
 If the user has logged-in and you need to set the uid without login event
 
 ```swift
-OmniSegment.setUid("uid")
+OmniSegment.setUid(uid: "uid")
 ```
 
 If you want to reset uid without logout event
