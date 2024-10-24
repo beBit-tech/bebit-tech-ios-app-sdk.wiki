@@ -5,7 +5,7 @@
 After the user logs in, you need to provide the user's uid to the sdk, so that the sdk can use it when sending records.
 
 ```swift
-OmniSegment.login("uid")
+OmniSegment.login(uid: "uid")
 ```
 
 When the user logs out:
