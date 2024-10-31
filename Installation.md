@@ -55,7 +55,7 @@ func scene(_ scene: UIScene, willConnectTo session: UISceneSession, options conn
 }
 ```
 
-##### Objective-C
+###### Objective-C
 
 ```objc
 @import OmniSegmentKit;
