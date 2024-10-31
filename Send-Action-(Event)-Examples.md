@@ -165,6 +165,36 @@ private func attemptRegistration() {
 ## Add To Cart
 ### Syntax and Usage
 
+###### Objective-C
+```Objective-C
+// MainViewController.h
+
+#import <OmniSegmentKit/OmniSegmentKit-Swift.h>
+
+```
+```Objective-C
+//  MainViewController.m
+
+- (IBAction)btnDonePressed:(id)sender {
+
+    OSGProduct *osgProduct = [[OSGProduct alloc] initWithId:[NSString stringWithFormat:@"%@", productToAdd[@"ID"]] 
+                                                      name:productToAdd[@"ProductName"]];
+    osgProduct.price = [productToAdd[@"ProductPrice"] intValue];
+    osgProduct.brand = @"chiikawa";
+    osgProduct.sku = @"chiikawawa";
+    osgProduct.variant = @"{\"color\": \"white\"}";
+    
+    OSGEvent *event = [OSGEvent addToCart:@[osgProduct]];
+    event.location = @"app://ProductDetail";
+    event.locationTitle = @"ProductDetail";
+    event.currencyCode = @"TWD";
+    
+    [OmniSegment trackEvent:event];
+
+}
+```
+
+###### swift
 ```swift
 Button {
     cartManager.addToCart(product: product)
