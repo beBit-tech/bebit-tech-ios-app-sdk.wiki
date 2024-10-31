@@ -229,6 +229,42 @@ Button {
 ## Remove from Cart
 ### Syntax and Usage
 
+###### Objective-C
+```Objective-C
+//  CartViewController.h
+#import <OmniSegmentKit/OmniSegmentKit-Swift.h>
+
+```
+```Objective-C
+- (void)tableView:(UITableView *)tableView commitEditingStyle:(UITableViewCellEditingStyle)editingStyle forRowAtIndexPath:(NSIndexPath *)indexPath {
+    if (editingStyle == UITableViewCellEditingStyleDelete) {
+        NSDictionary *product = self.cartItems[indexPath.row];
+        
+        // handle product info
+        NSNumber *productIdNumber = product[@"ID"];
+        NSString *productId = [productIdNumber stringValue];
+        
+        NSLog(@"Product ID: %@", productId);
+        
+        OSGProduct *osgProduct = [[OSGProduct alloc] initWithId:productId 
+                                                          name:product[@"ProductName"]];
+        osgProduct.price = [product[@"ProductPrice"] intValue];
+        osgProduct.category = product[@"Category"];
+        osgProduct.brand = @"chiikawa";           
+        osgProduct.sku = @"chiikawawa";           
+        osgProduct.variant = @"{\"color\": \"white\"}";  
+        
+        // removeFromCart
+        OSGEvent *event = [OSGEvent removeFromCart:@[osgProduct]];
+        event.location = @"Cart";
+        event.locationTitle = @"ObjcApp";
+        event.currencyCode = @"TWD";
+        [OmniSegment trackEvent:event];
+        
+    }
+}
+```
+###### swift
 ```swift
 Image(systemName: "trash")
     .foregroundColor(Color(hue: 1.0, saturation: 0.89, brightness: 0.835))
