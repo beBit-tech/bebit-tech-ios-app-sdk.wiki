@@ -69,29 +69,29 @@ You can use build-in events including custom event:
 ###### Objective-C
 ```Objective-C
 // ISO 8601
-    NSDateFormatter *dateFormatter = [[NSDateFormatter alloc] init];
-    [dateFormatter setDateFormat:@"yyyy-MM-dd'T'HH:mm:ss.SSSZZZZZ"];
-    [dateFormatter setLocale:[NSLocale localeWithLocaleIdentifier:@"en_US_POSIX"]];
-    [dateFormatter setTimeZone:[NSTimeZone localTimeZone]];
-    NSString *currentDate = [dateFormatter stringFromDate:[NSDate date]];
+NSDateFormatter *dateFormatter = [[NSDateFormatter alloc] init];
+[dateFormatter setDateFormat:@"yyyy-MM-dd'T'HH:mm:ss.SSSZZZZZ"];
+[dateFormatter setLocale:[NSLocale localeWithLocaleIdentifier:@"en_US_POSIX"]];
+[dateFormatter setTimeZone:[NSTimeZone localTimeZone]];
+NSString *currentDate = [dateFormatter stringFromDate:[NSDate date]];
     
-    NSDictionary *eventData = @{
-        @"ClickDate": currentDate,
-        @"EmailEvent": @"renee.wei@bebit-tech.com",
-        @"CampaignName": @"bebit"
-    };
+NSDictionary *eventData = @{
+     @"ClickDate": currentDate,
+    @"EmailEvent": @"renee.wei@bebit-tech.com",
+    @"CampaignName": @"bebit"
+};
     
-    NSError *error;
-    NSData *jsonData = [NSJSONSerialization dataWithJSONObject:eventData 
+NSError *error;
+NSData *jsonData = [NSJSONSerialization dataWithJSONObject:eventData 
                                                       options:0 
                                                         error:&error];
-    NSString *jsonString = [[NSString alloc] initWithData:jsonData encoding:NSUTF8StringEncoding];
+NSString *jsonString = [[NSString alloc] initWithData:jsonData encoding:NSUTF8StringEncoding];
     
-    OSGEvent *event = [OSGEvent eventWithActionString:@"EmailEvent"];
-    event.location = @"app://product-list";
-    event.locationTitle = @"product-list-page";
-    [event setValue:jsonString forKey:@"value"];
-    [OmniSegment trackEvent:event];
+OSGEvent *event = [OSGEvent eventWithActionString:@"EmailEvent"];
+event.location = @"app://product-list";
+event.locationTitle = @"product-list-page";
+[event setValue:jsonString forKey:@"value"];
+[OmniSegment trackEvent:event];
 ```
 
 ###### swift
@@ -176,14 +176,14 @@ exampleProduct.appendAttributes(["key1": "value1", "key2": "value2"])
 ###### Objective-C
 ```Objective-C
 OSGProduct *osgProduct = [[OSGProduct alloc] initWithId:[NSString stringWithFormat:@"%@", 
-                                                            [self.contentDict valueForKey:@"ID"]] 
-                                                      name:[self.contentDict valueForKey:@"ProductName"]];
-    osgProduct.price = [[self.contentDict valueForKey:@"ProductPrice"] intValue];
-    osgProduct.brand = @"chiikawa";
-    osgProduct.sku = @"chiikawawa";
-    osgProduct.variant = @"{\"color\": \"white\"}";
+                          [self.contentDict valueForKey:@"ID"]] 
+                          name:[self.contentDict valueForKey:@"ProductName"]];
+osgProduct.price = [[self.contentDict valueForKey:@"ProductPrice"] intValue];
+osgProduct.brand = @"chiikawa";
+osgProduct.sku = @"chiikawawa";
+osgProduct.variant = @"{\"color\": \"white\"}";
     
-    OSGEvent *event = [OSGEvent productImpression:@[osgProduct]];
+OSGEvent *event = [OSGEvent productImpression:@[osgProduct]];
 ```
 
 ###### swift
