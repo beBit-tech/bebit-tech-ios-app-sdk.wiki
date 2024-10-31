@@ -470,7 +470,32 @@ struct CartView: View {
 
 ## Product Impressions
 ### Syntax and Usage
-
+###### Objective-C
+```Objective-C
+- (void)viewWillAppear:(BOOL)animated {
+    [super viewWillAppear:animated];
+    [self reloadData];
+    
+    NSMutableArray *osgProducts = [NSMutableArray array];
+    for (NSDictionary *product in self.products) {
+        OSGProduct *osgProduct = [[OSGProduct alloc] initWithId:[NSString stringWithFormat:@"%@", product[@"ID"]] 
+                                                          name:product[@"ProductName"]];
+        osgProduct.price = [product[@"ProductPrice"] intValue];
+        osgProduct.category = product[@"Category"];
+        osgProduct.brand = @"chiikawa";
+        osgProduct.sku = @"chiikawawa";
+        osgProduct.variant = @"{\"color\": \"white\"}";
+        [osgProducts addObject:osgProduct];
+    }
+    
+    OSGEvent *event = [OSGEvent productImpression:osgProducts];
+    event.location = @"app://product-list";
+    event.locationTitle = @"product-list-page";
+    event.currencyCode = @"TWD";
+    [OmniSegment trackEvent:event];
+}
+```
+###### swift
 ```swift
 NavigationView {
       ScrollView {}
@@ -520,7 +545,30 @@ OmniSegment.trackEvent(event);
 
 ## Product detail Impressions
 ### Syntax and Usage
+###### Objective-C
+```Objective-C
+- (void)viewWillAppear:(BOOL)animated {
+    [super viewWillAppear:animated];
+    [self registerForKeyboardNotifications];
+    [self loadExistingProductData];
+    
+    OSGProduct *osgProduct = [[OSGProduct alloc] initWithId:[NSString stringWithFormat:@"%@", 
+                                                            [self.contentDict valueForKey:@"ID"]] 
+                                                      name:[self.contentDict valueForKey:@"ProductName"]];
+    osgProduct.price = [[self.contentDict valueForKey:@"ProductPrice"] intValue];
+    osgProduct.brand = @"chiikawa";
+    osgProduct.sku = @"chiikawawa";
+    osgProduct.variant = @"{\"color\": \"white\"}";
+    
+    OSGEvent *event = [OSGEvent productImpression:@[osgProduct]];
+    event.location = @"app://product-detail";
+    event.locationTitle = @"product-detail";
+    event.currencyCode = @"TWD";
+    [OmniSegment trackEvent:event];
+}
 
+```
+###### swift
 ```swift
 import SwiftUI
 import OmniSegment
@@ -696,6 +744,23 @@ Button(action: {
 ## Submit a search
 ### Syntax and Usage
 
+###### Objective-C
+```Objective-C
+- (void)searchBarSearchButtonClicked:(UISearchBar *)searchBar {
+    [searchBar resignFirstResponder];
+    
+    // Create search event
+    NSDictionary *searchLabel = @{@"search_string": searchBar.text};
+    OSGEvent *event = [OSGEvent eventWithActionString:@"Search"];
+    event.location = @"app://sidebar";
+    event.locationTitle = @"sidebar";
+    event.labelDictionary = searchLabel;
+    event.categoryString = @"Search";
+    [OmniSegment trackEvent:event];
+}
+```
+
+###### swift
 ```swift
 TextField("Search...", text: $searchQuery, onCommit: {
 
@@ -725,7 +790,37 @@ TextField("Search...", text: $searchQuery, onCommit: {
 Please ensure the custom event predefined in OmniSegment as per the guidelines on [Custom Event documentation](https://github.com/omnitag/omnitag/wiki/%E8%87%AA%E5%AE%9A%E7%BE%A9%E4%BA%8B%E4%BB%B6-Custom-Event)
 
 ### Syntax and Usage
+###### Objective-C
+```Objective-C
+- (void)cartButtonTapped {
+    // ISO 8601
+    NSDateFormatter *dateFormatter = [[NSDateFormatter alloc] init];
+    [dateFormatter setDateFormat:@"yyyy-MM-dd'T'HH:mm:ss.SSSZZZZZ"];
+    [dateFormatter setLocale:[NSLocale localeWithLocaleIdentifier:@"en_US_POSIX"]];
+    [dateFormatter setTimeZone:[NSTimeZone localTimeZone]];
+    NSString *currentDate = [dateFormatter stringFromDate:[NSDate date]];
+    
+    NSDictionary *eventData = @{
+        @"ClickDate": currentDate,
+        @"EmailEvent": @"renee.wei@bebit-tech.com",
+        @"CampaignName": @"bebit"
+    };
+    
+    NSError *error;
+    NSData *jsonData = [NSJSONSerialization dataWithJSONObject:eventData 
+                                                      options:0 
+                                                        error:&error];
+    NSString *jsonString = [[NSString alloc] initWithData:jsonData encoding:NSUTF8StringEncoding];
+    
+    OSGEvent *event = [OSGEvent eventWithActionString:@"EmailEvent"];
+    event.location = @"app://product-list";
+    event.locationTitle = @"product-list-page";
+    [event setValue:jsonString forKey:@"value"];
+    [OmniSegment trackEvent:event];
 
+}
+```
+###### swift
 ```swift
 ToolbarItem(placement: .navigationBarTrailing) {
     Button(action: {
