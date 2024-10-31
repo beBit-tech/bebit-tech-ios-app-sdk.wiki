@@ -4,24 +4,45 @@
 
 After the user logs in, you need to provide the user's uid to the sdk, so that the sdk can use it when sending records.
 
+###### Objective-C
+```Objective-C
+[OmniSegment loginWithUid:@"Your UID"];
+```
+
+###### swift 
 ```swift
 OmniSegment.login(uid: "uid")
 ```
 
 When the user logs out:
+###### Objective-C
+```Objective-C
+[OmniSegment logout];
+```
 
+###### swift 
 ```swift
 OmniSegment.logout()
 ```
 
 If the user has logged-in and you need to set the uid without login event
+###### Objective-C
+```Objective-C
+[OmniSegment setUidWithUid:@"Your UID"];
+```
 
+###### swift 
 ```swift
 OmniSegment.setUid(uid: "uid")
 ```
 
 If you want to reset uid without logout event
+###### Objective-C
+```Objective-C
+[OmniSegment clearUid];
+```
 
+###### swift 
 ```swift
 OmniSegment.clearUid()
 ```
@@ -49,7 +70,12 @@ OmniSegment.setPopupRedirectCallback(_ callback: @escaping (String) -> Void)
 ## Set Current Page
 
 To ensure the OmniSegment SDK properly manages pop-up displays, it's essential to update the current page context. Each time a user navigates to a new page within your app, invoke the following method with a predefined page_key:
+###### Objective-C
+```Objective-C
+[OmniSegment setCurrentPage:@"Your Page Key"];
+```
 
+###### swift 
 ```swift
 OmniSegment.setCurrentPage("page_key")
 ```
