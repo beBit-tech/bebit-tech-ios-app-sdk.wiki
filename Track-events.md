@@ -14,11 +14,20 @@ you have the option to override the default values for bundleId, bundleVersion, 
 > [!NOTE]
 > It's important to override these values only once. After setting them, all subsequent events will utilize the provided information.
 
+###### swift
 ```swift
 OmniSegment.setBundleId("bundleId")
 OmniSegment.setBundleVersion("bundleVersion")
 OmniSegment.setAppName("appName")
 OmniSegment.setDeviceId("deviceId")
+```
+
+###### Objective-C
+```Objective-C
+[OmniSegment setBundleId:@"test-BundleId"];
+[OmniSegment setBundleVersion:@"test-BundleVersion"];
+[OmniSegment setAppName:@"test-app"];
+[OmniSegment setDeviceId:@"test-DeviceId"];
 ```
 
 
