@@ -21,10 +21,9 @@
     // SET UID if user already login
     [OmniSegment setUidWithUid:@"objcTest20250101"];
 
-    OSGEvent *event = [[OSGEvent alloc] init];
-    [event setAction:@"AppOpen"];
-    [event setLocation:@"home_page"]; 
-    [event setLocationTitle:@"Home"];
+    OSGEvent *event = [OSGEvent eventWithActionString:@"AppOpen"];
+    event.location = @"home_page";
+    event.locationTitle = @"home_page";
     [OmniSegment trackEvent:event];
 
     NSString *deviceId = [[[UIDevice currentDevice] identifierForVendor] UUIDString];
@@ -71,10 +70,9 @@ class AppDelegate: NSObject, UIApplicationDelegate {
 ```Objective-C
 - (void)handleLogout {
     // Track appUnsubscribe event
-    OSGEvent *event = [[OSGEvent alloc] init];
-    [event setAction:@"AppUnsubscribe"];
-    [event setLocation:@"sidebar"];
-    [event setLocationTitle:@"Sidebar"];
+    OSGEvent *event = [OSGEvent eventWithActionString:@"AppUnsubscribe"];
+    event.location = @"sidebar";
+    event.locationTitle = @"Sidebar";
     [OmniSegment trackEvent:event];
     
 }
@@ -107,21 +105,17 @@ private func attemptLogout() {
 ```Objective-C
 - (IBAction)registerButtonPressed:(id)sender {
     // Track completeRegistration event
-    OSGEvent *event = [[OSGEvent alloc] init];
-    [event setAction:@"CompleteRegistration"];
-    [event setLocation:@"login_page"];
-    [event setLocationTitle:@"Login"];
-    [event setCategoryString:@"Ecommerce"];
-    
-    // SET UID If user already login
-    [event setUserId:@"test UID"];
-    
+    OSGEvent *event = [OSGEvent eventWithActionString:@"CompleteRegistration"];
+    event.location = @"login_page";
+    event.locationTitle = @"login_page";
+    event.categoryString = @"Ecommerce";
+
     NSDictionary *label = @{
         @"email": @"renee.wei@bebit-tech.com",
         @"regType": @"google"
     };
-    [event setLabelDictionary:label];
-    
+    event.labelDictionary = label;
+
     [OmniSegment trackEvent:event];
 }
 ```
