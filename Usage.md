@@ -85,7 +85,7 @@ After setting the FCM Token with setFCMToken, it's important to trigger an appOp
 To enable debug logs, add the following code to your application delegate (or scene delegate):
 
 ###### Objective-C
-```swift
+```Objective-C
 [OmniSegment enableDebugLogs];
 ```
 
