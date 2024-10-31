@@ -5,6 +5,38 @@
 
 ## App Open
 ### Syntax and Usage
+###### Objective-C
+```Objective-C
+- (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
+ 
+    [OmniSegment enableDebugLogs];
+
+    [OmniSegment initialize:@"Your Key" withTid:@"Your TID"];
+
+    [OmniSegment setAppName:@"test-app"];
+    [OmniSegment setBundleId:@"test-BundleId"];
+    [OmniSegment setBundleVersion:@"test-BundleVersion"];
+    [OmniSegment setFCMToken:@"fcm-token-for-testing"];
+
+    // SET UID if user already login
+    [OmniSegment setUidWithUid:@"objcTest20250101"];
+
+    OSGEvent *event = [[OSGEvent alloc] init];
+    [event setAction:@"AppOpen"];
+    [event setLocation:@"home_page"]; 
+    [event setLocationTitle:@"Home"];
+    [OmniSegment trackEvent:event];
+
+    NSString *deviceId = [[[UIDevice currentDevice] identifierForVendor] UUIDString];
+    if (deviceId) {
+        [OmniSegment setDeviceId:deviceId];
+        NSLog(@"deviceId: %@", deviceId);
+    } else {
+        [OmniSegment setDeviceId:@"test-DeviceId"];
+    }
+}
+```
+###### swift
 ```swift
 import UIKit
 import OmniSegmentKit
@@ -55,6 +87,30 @@ private func attemptLogout() {
 ## Complete Registration
 ### Syntax and Usage
 
+###### Objective-C
+```Objective-C
+- (IBAction)registerButtonPressed:(id)sender {
+    // Track completeRegistration event
+    OSGEvent *event = [[OSGEvent alloc] init];
+    [event setAction:@"CompleteRegistration"];
+    [event setLocation:@"login_page"];
+    [event setLocationTitle:@"Login"];
+    [event setCategoryString:@"Ecommerce"];
+    
+    // SET UID If user already login
+    [event setUserId:@"test UID"];
+    
+    NSDictionary *label = @{
+        @"email": @"renee.wei@bebit-tech.com",
+        @"regType": @"google"
+    };
+    [event setLabelDictionary:label];
+    
+    [OmniSegment trackEvent:event];
+}
+```
+
+###### swift
 - Tracking with Email:
 ```swift
 import SwiftUI
