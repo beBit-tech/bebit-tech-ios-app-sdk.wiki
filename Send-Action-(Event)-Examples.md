@@ -65,6 +65,22 @@ class AppDelegate: NSObject, UIApplicationDelegate {
 
 ## App Unsubscribe
 ### Syntax and Usage
+
+###### Objective-C
+
+```Objective-C
+- (void)handleLogout {
+    // Track appUnsubscribe event
+    OSGEvent *event = [[OSGEvent alloc] init];
+    [event setAction:@"AppUnsubscribe"];
+    [event setLocation:@"sidebar"];
+    [event setLocationTitle:@"Sidebar"];
+    [OmniSegment trackEvent:event];
+    
+}
+```
+
+###### swift
 ```swift
 private func attemptLogout() {
         DispatchQueue.main.asyncAfter(deadline: .now() + 1) {
