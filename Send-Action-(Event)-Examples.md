@@ -295,7 +295,7 @@ Image(systemName: "trash")
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
     [tableView deselectRowAtIndexPath:indexPath animated:YES];
 
-    // 取得選中的商品
+    // get product info
     NSDictionary *selectedProduct = self.products[indexPath.row];
     
     OSGProduct *osgProduct = [[OSGProduct alloc] initWithId:[NSString stringWithFormat:@"%@", selectedProduct[@"ID"]] 
