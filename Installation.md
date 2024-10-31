@@ -26,22 +26,22 @@ To import the OmniSegment library and initialize it, add the following code to y
 ###### Swift
 
 ```swift
-import OmniSegment
+import OmniSegmentKit
 
 func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
     OmniSegment.initialize("YOUR_API_KEY", tid: "YOUR_iOS_TID")
 }
 ```
 
-<!-- ##### Objective-C
+###### Objective-C
 
 ```objc
-@import OmniSegment;
+
 
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
-    [OmniSegment initialize:@"YOUR_API_KEY" tid:@"YOUR_iOS_TID"];
+    [OmniSegment initialize:@"YOUR_API_KEY" withTid:@"YOUR_iOS_TID"];
 }
-``` -->
+```
 
 If your app is using a UISceneDelegate, ensure that you include your OmniSegment initialization code in the `SceneDelegate`.
 
@@ -55,12 +55,12 @@ func scene(_ scene: UIScene, willConnectTo session: UISceneSession, options conn
 }
 ```
 
-<!-- ##### Objective-C
+##### Objective-C
 
 ```objc
-@import OmniSegment;
+@import OmniSegmentKit;
 
-- (void)scene:(UIScene *)scene willConnectToSession:(UISceneSession *)session options:(UISceneConnectionOptions *)connectionOptions {
-    [OmniSegment initialize:@"YOUR_API_KEY" tid:@"YOUR_iOS_TID"];
+- (void)scene:(UIScene )scene willConnectToSession:(UISceneSession )session options:(UISceneConnectionOptions )connectionOptions {
+  [OmniSegment initialize:@"YOUR_API_KEY" withTid:@"YOUR_iOS_TID"];
 }
-``` -->
+```
