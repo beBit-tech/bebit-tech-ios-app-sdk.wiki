@@ -290,7 +290,32 @@ Image(systemName: "trash")
 
 ## Product Clicks
 ### Syntax and Usage
+###### Objective-C
+```Objective-C
+- (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
+    [tableView deselectRowAtIndexPath:indexPath animated:YES];
 
+    // 取得選中的商品
+    NSDictionary *selectedProduct = self.products[indexPath.row];
+    
+    OSGProduct *osgProduct = [[OSGProduct alloc] initWithId:[NSString stringWithFormat:@"%@", selectedProduct[@"ID"]] 
+                                                      name:selectedProduct[@"ProductName"]];
+    osgProduct.price = [selectedProduct[@"ProductPrice"] intValue];
+    osgProduct.category = selectedProduct[@"Category"];
+    osgProduct.brand = @"chiikawa";           
+    osgProduct.sku = @"chiikawawa";           
+    osgProduct.variant = @"{\"color\": \"white\"}";  
+    
+    OSGEvent *event = [OSGEvent clickProduct:@[osgProduct]];
+    event.location = @"ProductList";
+    event.locationTitle = @"ObjcApp";
+    event.currencyCode = @"TWD";
+    [OmniSegment trackEvent:event];
+
+
+}
+```
+###### swift
 ```swift
 import SwiftUI
 import OmniSegment
