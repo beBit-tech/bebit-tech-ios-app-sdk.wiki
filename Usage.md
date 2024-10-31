@@ -1,6 +1,6 @@
 
 
-## Set User
+### LOGIN
 
 After the user logs in, you need to provide the user's uid to the sdk, so that the sdk can use it when sending records.
 
@@ -14,6 +14,7 @@ After the user logs in, you need to provide the user's uid to the sdk, so that t
 OmniSegment.login(uid: "uid")
 ```
 
+### LOGOUT
 When the user logs out:
 ###### Objective-C
 ```Objective-C
@@ -24,7 +25,7 @@ When the user logs out:
 ```swift
 OmniSegment.logout()
 ```
-
+### SET USER UID
 If the user has logged-in and you need to set the uid without login event
 ###### Objective-C
 ```Objective-C
@@ -35,7 +36,7 @@ If the user has logged-in and you need to set the uid without login event
 ```swift
 OmniSegment.setUid(uid: "uid")
 ```
-
+### CLEAR USER UID
 If you want to reset uid without logout event
 ###### Objective-C
 ```Objective-C
