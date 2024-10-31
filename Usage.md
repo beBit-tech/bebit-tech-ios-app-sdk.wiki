@@ -52,11 +52,23 @@ OmniSegment.clearUid()
 
 To customize the document location reported in WebView events, use the setWebViewLocation method provided by OmniSegment SDK. This allows for overriding the default document location with a specified string.
 
+###### Objective-C
+```Objective-C
+[OmniSegment setWebViewLocation:@"location"];
+
+```
+
+###### swift 
 ```swift
 OmniSegment.setWebViewLocation("location")
 ```
 After setting a custom document location, you may wish to revert to using the default document location in WebView events. Achieve this by invoking the resetWebViewLocation method.
+###### Objective-C
+```Objective-C
+[OmniSegment resetWebViewLocation];
+```
 
+###### swift 
 ```swift
 OmniSegment.resetWebViewLocation()
 ```
@@ -64,6 +76,15 @@ OmniSegment.resetWebViewLocation()
 ## Set popup redirect callback
 
 To use your own callback function to handle the redirect url behavior on popup button
+###### Objective-C
+```Objective-C
+[OmniSegment setPopupRedirectCallback:^(NSString *url) {
+    // Handle redirect URL
+    NSLog(@"Redirect to: %@", url);
+}];
+```
+
+###### swift 
 ```swift
 OmniSegment.setPopupRedirectCallback(_ callback: @escaping (String) -> Void)
 ```
@@ -93,7 +114,12 @@ This page_key serves as an identifier for the SDK to make decisions about displa
 > Note: Before using this feature, you need to integrate Firebase SDK into your project and enable Google Firebase services for your app.
 
 You need to provide the user's Firebase Cloud Messaging Token to the sdk, so that the sdk can use it when sending records and push notifications.
+###### Objective-C
+```Objective-C
+[OmniSegment setFCMToken:@"fake-fcm-token-for-testing"];
+```
 
+###### swift 
 ```swift
 import Firebase
 
