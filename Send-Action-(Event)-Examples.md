@@ -353,6 +353,24 @@ struct ProductDetailView: View {
 ## Add To Wishlist
 ### Syntax and Usage
 
+###### Objective-C
+```Objective-C
+- (IBAction)btnMITaxPressed:(id)sender {
+    
+    OSGProduct *osgProduct = [[OSGProduct alloc] initWithId:@"MI-TAX-001" 
+                                                      name:@"Michigan Tax Calculator"];
+    osgProduct.brand = @"chiikawa";
+    osgProduct.sku = @"chiikawawa";
+    osgProduct.variant = @"{\"type\": \"chiikawawa\"}";
+    
+    OSGEvent *event = [OSGEvent addToWishlist:@[osgProduct]];
+    event.location = @"app://product-detail";
+    event.locationTitle = @"product-detail";
+    event.currencyCode = @"TWD";
+    [OmniSegment trackEvent:event];
+}
+```
+###### swift
 ```swift
      Button {
                     
@@ -383,6 +401,34 @@ struct ProductDetailView: View {
 
 ## Checkout
 ### Syntax and Usage
+
+###### Objective-C
+```Objective-C
+- (void)processCheckout {
+    // get product info
+    NSMutableArray *osgProducts = [NSMutableArray array];
+    for (NSDictionary *product in self.cartItems) {
+        OSGProduct *osgProduct = [[OSGProduct alloc] initWithId:[NSString stringWithFormat:@"%@", product[@"ID"]] 
+                                                          name:product[@"ProductName"]];
+        osgProduct.price = [product[@"ProductPrice"] intValue];
+        osgProduct.category = product[@"Category"];
+        osgProduct.brand = @"chiikawa";
+        osgProduct.sku = @"chiikawawa";
+        osgProduct.variant = @"{\"color\": \"white\"}";
+        [osgProducts addObject:osgProduct];
+    }
+    
+    
+    OSGEvent *event = [OSGEvent checkout:osgProducts];
+    event.location = @"app://cart";
+    event.locationTitle = @"cart-page";
+    event.currencyCode = @"TWD";
+    [OmniSegment trackEvent:event];
+    
+
+}
+```
+###### swift
 
 ```swift
 import SwiftUI
@@ -508,7 +554,41 @@ struct ProductDetailView: View {
 
 ## Purchases
 ### Syntax and Usage
+###### Objective-C
+```Objective-C
+- (void)processPurchase {
+    // get product info
+    NSMutableArray *osgProducts = [NSMutableArray array];
+    int totalRevenue = 0;
+    
+    for (NSDictionary *product in self.cartItems) {
+        OSGProduct *osgProduct = [[OSGProduct alloc] initWithId:[NSString stringWithFormat:@"%@", product[@"ID"]] 
+                                                          name:product[@"ProductName"]];
+        osgProduct.price = [product[@"ProductPrice"] intValue];
+        osgProduct.category = product[@"Category"];
+        osgProduct.brand = @"chiikawa";
+        osgProduct.sku = @"chiikawawa";
+        osgProduct.variant = @"{\"color\": \"white\"}";
+        [osgProducts addObject:osgProduct];
+        
+        totalRevenue += [product[@"ProductPrice"] intValue];
+    }
+    
+    NSString *transactionId = [NSString stringWithFormat:@"ORDER%ld", (long)[[NSDate date] timeIntervalSince1970]];
+    
+    OSGEvent *event = [OSGEvent purchase:osgProducts];
+    event.location = @"app://cart";
+    event.locationTitle = @"cart-page";
+    event.currencyCode = @"TWD";
+    
+    [event setValue:transactionId forKey:@"transactionId"];
+    [event setValue:@(totalRevenue) forKey:@"transactionRevenue"];
+    
+    [OmniSegment trackEvent:event];
 
+}
+```
+###### swift
 ```swift
 Button(action: {
        let osgProducts = cartManager.products.map { product in
@@ -546,6 +626,41 @@ Button(action: {
 ## Refund
 ### Syntax and Usage
 
+###### Objective-C
+```Objective-C
+- (void)processRefund {
+    NSMutableArray *osgProducts = [NSMutableArray array];
+    int totalRevenue = 0;
+    
+    for (NSDictionary *product in self.cartItems) {
+        OSGProduct *osgProduct = [[OSGProduct alloc] initWithId:[NSString stringWithFormat:@"%@", product[@"ID"]] 
+                                                          name:product[@"ProductName"]];
+        osgProduct.price = [product[@"ProductPrice"] intValue];
+        osgProduct.category = product[@"Category"];
+        osgProduct.brand = @"chiikawa";
+        osgProduct.sku = @"chiikawawa";
+        osgProduct.variant = @"{\"color\": \"white\"}";
+        [osgProducts addObject:osgProduct];
+        
+        totalRevenue += [product[@"ProductPrice"] intValue];
+    }
+    
+    NSString *transactionId = [NSString stringWithFormat:@"REFUND%ld", (long)[[NSDate date] timeIntervalSince1970]];
+    
+    OSGEvent *event = [OSGEvent refund:osgProducts];
+    event.location = @"app://cart";
+    event.locationTitle = @"cart-page";
+    event.currencyCode = @"TWD";
+    
+
+    [event setValue:transactionId forKey:@"transactionId"];
+    [event setValue:@(totalRevenue) forKey:@"transactionRevenue"];
+    
+    [OmniSegment trackEvent:event];
+
+}
+```
+###### swift
 ```swift
 Button(action: {
        let osgProducts = cartManager.products.map { product in
