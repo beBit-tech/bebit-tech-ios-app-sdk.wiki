@@ -139,12 +139,18 @@ To enable debug logs, add the following code to your application delegate (or sc
 
 ###### Objective-C
 ```Objective-C
-[OmniSegment enableDebugLogs];
+[OmniSegment enableDebugLogs:YES];
+
+[OmniSegment enableDebugLogs:NO];
 ```
 
 ###### swift 
 ```swift
+// 預設 true
 OmniSegment.enableDebugLogs()
+
+OmniSegment.enableDebugLogs(true)
+OmniSegment.enableDebugLogs(false)
 ```
 
 ## Integrate OmniSegment SDK with webview pages
