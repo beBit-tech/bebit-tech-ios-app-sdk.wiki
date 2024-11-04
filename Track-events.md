@@ -50,12 +50,11 @@ Will send a event to OmniSegment server.
 ###### Objective-C
 ```Objective-C
 NSDictionary *searchLabel = @{@"search_string": searchBar.text};
-OSGEvent *event = [OSGEvent eventWithActionString:@"Search"];
+OSGEvent *event = [OSGEvent searchWithLabel:searchLabel];
 event.location = @"app://sidebar";
 event.locationTitle = @"sidebar";
-event.labelDictionary = searchLabel;
-event.categoryString = @"Search";
 [OmniSegment trackEvent:event];
+
 ```
 
 ###### swift
@@ -69,28 +68,28 @@ You can use build-in events including custom event:
 ###### Objective-C
 ```Objective-C
 // ISO 8601
-    NSDateFormatter *dateFormatter = [[NSDateFormatter alloc] init];
-    [dateFormatter setDateFormat:@"yyyy-MM-dd'T'HH:mm:ss.SSSZZZZZ"];
-    [dateFormatter setLocale:[NSLocale localeWithLocaleIdentifier:@"en_US_POSIX"]];
-    [dateFormatter setTimeZone:[NSTimeZone localTimeZone]];
-    NSString *currentDate = [dateFormatter stringFromDate:[NSDate date]];
+NSDateFormatter *dateFormatter = [[NSDateFormatter alloc] init];
+[dateFormatter setDateFormat:@"yyyy-MM-dd'T'HH:mm:ss.SSSZZZZZ"];
+[dateFormatter setLocale:[NSLocale localeWithLocaleIdentifier:@"en_US_POSIX"]];
+[dateFormatter setTimeZone:[NSTimeZone localTimeZone]];
+NSString *currentDate = [dateFormatter stringFromDate:[NSDate date]];
     
-    NSDictionary *eventData = @{
-        @"ClickDate": currentDate,
-        @"EmailEvent": @"renee.wei@bebit-tech.com",
-        @"CampaignName": @"bebit"
-    };
+NSDictionary *eventData = @{
+    @"ClickDate": currentDate,
+    @"EmailEvent": @"renee.wei@bebit-tech.com",
+    @"CampaignName": @"bebit"
+};
     
-    NSError *error;
-    NSData *jsonData = [NSJSONSerialization dataWithJSONObject:eventData 
+NSError *error;
+NSData *jsonData = [NSJSONSerialization dataWithJSONObject:eventData 
                                                       options:0 
                                                         error:&error];
-    NSString *jsonString = [[NSString alloc] initWithData:jsonData encoding:NSUTF8StringEncoding];
+NSString *jsonString = [[NSString alloc] initWithData:jsonData encoding:NSUTF8StringEncoding];
     
-    OSGEvent *event = [OSGEvent customWithAction:@"EmailEvent" value:jsonString];
-    event.location = @"app://product-list";
-    event.locationTitle = @"product-list-page";
-    [OmniSegment trackEvent:event];
+OSGEvent *event = [OSGEvent customWithAction:@"EmailEvent" value:jsonString];
+event.location = @"app://product-list";
+event.locationTitle = @"product-list-page";
+[OmniSegment trackEvent:event];
 
 ```
 
