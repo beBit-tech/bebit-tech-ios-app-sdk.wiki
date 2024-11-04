@@ -21,11 +21,6 @@
     // SET UID if user already login
     [OmniSegment setUidWithUid:@"objcTest20250101"];
 
-    OSGEvent *event = [OSGEvent eventWithActionString:@"AppOpen"];
-    event.location = @"home_page";
-    event.locationTitle = @"home_page";
-    [OmniSegment trackEvent:event];
-
     NSString *deviceId = [[[UIDevice currentDevice] identifierForVendor] UUIDString];
     if (deviceId) {
         [OmniSegment setDeviceId:deviceId];
@@ -33,6 +28,12 @@
     } else {
         [OmniSegment setDeviceId:@"test-DeviceId"];
     }
+
+    OSGEvent *event = [OSGEvent appOpen];
+    event.location = @"home_page";
+    event.locationTitle = @"home_page";
+    [OmniSegment trackEvent:event];
+    
 }
 ```
 ###### swift
