@@ -71,11 +71,10 @@ class AppDelegate: NSObject, UIApplicationDelegate {
 ```Objective-C
 - (void)handleLogout {
     // Track appUnsubscribe event
-    OSGEvent *event = [OSGEvent eventWithActionString:@"AppUnsubscribe"];
+    OSGEvent *event = [OSGEvent appUnsubscribe];
     event.location = @"sidebar";
     event.locationTitle = @"Sidebar";
     [OmniSegment trackEvent:event];
-    
 }
 ```
 
@@ -106,17 +105,13 @@ private func attemptLogout() {
 ```Objective-C
 - (IBAction)registerButtonPressed:(id)sender {
     // Track completeRegistration event
-    OSGEvent *event = [OSGEvent eventWithActionString:@"CompleteRegistration"];
-    event.location = @"login_page";
-    event.locationTitle = @"login_page";
-    event.categoryString = @"Ecommerce";
-
     NSDictionary *label = @{
         @"email": @"renee.wei@bebit-tech.com",
         @"regType": @"google"
     };
-    event.labelDictionary = label;
-
+    OSGEvent *event = [OSGEvent completeRegistrationWithLabel:label];
+    event.location = @"login_page";
+    event.locationTitle = @"login_page";
     [OmniSegment trackEvent:event];
 }
 ```
@@ -180,18 +175,17 @@ private func attemptRegistration() {
 
     OSGProduct *osgProduct = [[OSGProduct alloc] initWithId:[NSString stringWithFormat:@"%@", productToAdd[@"ID"]] 
                                                       name:productToAdd[@"ProductName"]];
-    osgProduct.price = [productToAdd[@"ProductPrice"] intValue];
+    osgProduct.price = @([productToAdd[@"ProductPrice"] intValue]);
     osgProduct.brand = @"chiikawa";
     osgProduct.sku = @"chiikawawa";
     osgProduct.variant = @"{\"color\": \"white\"}";
     
     OSGEvent *event = [OSGEvent addToCart:@[osgProduct]];
-    event.location = @"app://ProductDetail";
-    event.locationTitle = @"ProductDetail";
+    event.location = @"ProductDetail";
+    event.locationTitle = @"ObjcApp";
     event.currencyCode = @"TWD";
     
     [OmniSegment trackEvent:event];
-
 }
 ```
 
@@ -307,7 +301,7 @@ Image(systemName: "trash")
     osgProduct.sku = @"chiikawawa";           
     osgProduct.variant = @"{\"color\": \"white\"}";  
     
-    OSGEvent *event = [OSGEvent clickProduct:@[osgProduct]];
+    OSGEvent *event = [OSGEvent productClicked:@[osgProduct]];
     event.location = @"ProductList";
     event.locationTitle = @"ObjcApp";
     event.currencyCode = @"TWD";
@@ -625,16 +619,12 @@ struct ProductDetailView: View {
     
     NSString *transactionId = [NSString stringWithFormat:@"ORDER%ld", (long)[[NSDate date] timeIntervalSince1970]];
     
-    OSGEvent *event = [OSGEvent purchase:osgProducts];
+    OSGEvent *event = [OSGEvent purchaseWithTransactionId:transactionId revenue:@(totalRevenue) products:osgProducts];
     event.location = @"app://cart";
     event.locationTitle = @"cart-page";
     event.currencyCode = @"TWD";
     
-    [event setValue:transactionId forKey:@"transactionId"];
-    [event setValue:@(totalRevenue) forKey:@"transactionRevenue"];
-    
     [OmniSegment trackEvent:event];
-
 }
 ```
 ###### swift
@@ -696,17 +686,12 @@ Button(action: {
     
     NSString *transactionId = [NSString stringWithFormat:@"REFUND%ld", (long)[[NSDate date] timeIntervalSince1970]];
     
-    OSGEvent *event = [OSGEvent refund:osgProducts];
+    OSGEvent *event = [OSGEvent refundWithTransactionId:transactionId revenue:@(totalRevenue) products:osgProducts];
     event.location = @"app://cart";
     event.locationTitle = @"cart-page";
     event.currencyCode = @"TWD";
     
-
-    [event setValue:transactionId forKey:@"transactionId"];
-    [event setValue:@(totalRevenue) forKey:@"transactionRevenue"];
-    
     [OmniSegment trackEvent:event];
-
 }
 ```
 ###### swift
@@ -752,12 +737,11 @@ Button(action: {
     
     // Create search event
     NSDictionary *searchLabel = @{@"search_string": searchBar.text};
-    OSGEvent *event = [OSGEvent eventWithActionString:@"Search"];
+    OSGEvent *event = [OSGEvent searchWithLabel:searchLabel];
     event.location = @"app://sidebar";
     event.locationTitle = @"sidebar";
-    event.labelDictionary = searchLabel;
-    event.categoryString = @"Search";
     [OmniSegment trackEvent:event];
+
 }
 ```
 
@@ -813,11 +797,11 @@ Please ensure the custom event predefined in OmniSegment as per the guidelines o
                                                         error:&error];
     NSString *jsonString = [[NSString alloc] initWithData:jsonData encoding:NSUTF8StringEncoding];
     
-    OSGEvent *event = [OSGEvent eventWithActionString:@"EmailEvent"];
+    OSGEvent *event = [OSGEvent customWithAction:@"EmailEvent" value:jsonString];
     event.location = @"app://product-list";
     event.locationTitle = @"product-list-page";
-    [event setValue:jsonString forKey:@"value"];
     [OmniSegment trackEvent:event];
+
 
 }
 ```
