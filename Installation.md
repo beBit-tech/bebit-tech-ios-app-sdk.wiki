@@ -4,20 +4,21 @@ The OmniSegment for iOS library is compatible with iOS 13 and later versions.
 ## Step 1 - Install OmniSegment
 
 #### Swift Installation
-###### swift
+
 
 Add the following dependency to your Package.swift file:
 
 
-
+###### swift
 ```swift
 .package(url: "https://github.com/beBit-tech/bebit-tech-ios-app-sdk", from: "0.0.1")
 ```
-###### Objective-C
+
 
 #### Objective-C Installation
 
 Add the following to your Podfile:
+###### Objective-C
 ```objc
 target 'ObjcApp' do
   use_frameworks!
