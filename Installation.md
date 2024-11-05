@@ -3,10 +3,11 @@ The OmniSegment for iOS library is compatible with iOS 13 and later versions.
 
 ## Step 1 - Install OmniSegment
 
+#### Swift Installation
 ###### swift
 
-use Swift Package Manager
-Add the following to your `Package.swift` file:
+Add the following dependency to your Package.swift file:
+
 
 
 ```swift
@@ -14,7 +15,9 @@ Add the following to your `Package.swift` file:
 ```
 ###### Objective-C
 
-set up Podfile
+#### Objective-C Installation
+
+Add the following to your Podfile:
 ```objc
 target 'ObjcApp' do
   use_frameworks!
@@ -28,7 +31,7 @@ target 'ObjcApp' do
   end
 ```
 
-set up Bridging Header
+Create a bridging header file :
 ```objc
 #ifndef ObjcApp_Bridging_Header_h
 #define ObjcApp_Bridging_Header_h
@@ -38,6 +41,14 @@ set up Bridging Header
 
 #endif /* ObjcApp_Bridging_Header_h */
 ```
+
+#### Troubleshooting
+
+If you encounter the error: 'OmniSegmentKit/OmniSegmentKit-Swift.h' file not found, ensure the following build settings are configured correctly:
+
+- Set Always Embed Swift Standard Libraries = Yes
+- Set Enable Modules (C and Objective-C) = Yes
+
 
 <!-- #### Option 2: CocoaPods
 
