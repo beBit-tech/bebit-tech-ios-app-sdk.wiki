@@ -44,6 +44,7 @@ Create a bridging header file :
 
 #### Troubleshooting
 
+> [!IMPORTANT]
 If you encounter the error: `'OmniSegmentKit/OmniSegmentKit-Swift.h'` file not found, ensure the following build settings are configured correctly:
 
 - `Set Always Embed Swift Standard Libraries` = Yes
