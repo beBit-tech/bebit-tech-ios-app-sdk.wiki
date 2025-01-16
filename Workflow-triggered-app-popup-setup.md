@@ -18,16 +18,24 @@ func userNotificationCenter(
 ) {
     // Access the notification payload
     let userInfo = notification.request.content.userInfo
-   
-    // Handle the notification using OmniSegment
-    OmniSegment.handleNotification(userInfo: userInfo) { shouldDisplay in
-        if shouldDisplay {
-            // Display the message
-            completionHandler([.alert, .sound, .badge]) // Customize presentation options
-        } else {
-            // Do not display the message
-            completionHandler([])
+
+    // Check if 'omnisegment_data' exists in userInfo
+    if let omnisegmentData = userInfo["omnisegment_data"] {
+        
+        // Handle the notification using OmniSegment
+        OmniSegment.handleNotification(userInfo: userInfo) { shouldDisplay in
+            if shouldDisplay {
+                // Display the message
+                completionHandler([.alert, .sound, .badge]) // Customize presentation options
+            } else {
+                // Do not display the message
+                completionHandler([])
+            }
         }
+    } else {
+        // Default behavior when 'omnisegment_data' is not present
+        completionHandler([.alert, .sound, .badge])
     }
 }
+
 ```
