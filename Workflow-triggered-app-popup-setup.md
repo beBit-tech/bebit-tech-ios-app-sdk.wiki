@@ -3,8 +3,7 @@ This guide explains how to use the app push mechanism to trigger app popups base
 ## Workflow Overview
 
 1. Notifications are received from Firebase through the app push mechanism.
-2. Incoming data is processed using the OmniSegment.handleNotification method.
-3. Based on the processed result, the app decides whether to display the message or suppress it.
+2. If there's omnisegment_data in the incoming data, than using `OmniSegment.handleNotification` method and do not display the message.
 
 ## Setup
 
@@ -23,15 +22,9 @@ func userNotificationCenter(
     if let omnisegmentData = userInfo["omnisegment_data"] {
         
         // Handle the notification using OmniSegment
-        OmniSegment.handleNotification(userInfo: userInfo) { shouldDisplay in
-            if shouldDisplay {
-                // Display the message
-                completionHandler([.alert, .sound, .badge]) // Customize presentation options
-            } else {
-                // Do not display the message
-                completionHandler([])
-            }
-        }
+        OmniSegment.handleNotification(userInfo: userInfo) 
+        // Do not display the message
+        completionHandler([])
     } else {
         // Default behavior when 'omnisegment_data' is not present
         completionHandler([.alert, .sound, .badge])
