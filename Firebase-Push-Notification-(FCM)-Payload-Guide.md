@@ -20,6 +20,8 @@ When a Firebase Cloud Messaging (FCM) push notification is received by the app, 
 
 Firebase SDK supports displaying images in push notifications. The app must specifically handle data.image_url to display an image in the notification.
 
+Before testing, make sure you have already setup the image_url key/value in omnisegment app push template page.
+
 iOS requires using UNNotificationServiceExtension to download and display images.
 
 Modify NotificationService.swift to download image_url and display the image.
