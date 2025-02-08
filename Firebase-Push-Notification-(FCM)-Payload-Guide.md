@@ -1,7 +1,7 @@
 ## 1. FCM Payload Structure Received by the App
 
 When a Firebase Cloud Messaging (FCM) push notification is received by the app, the payload format looks like this:
-```
+```json
 {
     "to": "device_token",
     "notification": {
@@ -24,7 +24,8 @@ iOS requires using UNNotificationServiceExtension to download and display images
 
 Modify NotificationService.swift to download image_url and display the image.
 
-```import UserNotifications
+```swift
+import UserNotifications
 import UIKit
 
 class NotificationService: UNNotificationServiceExtension {
