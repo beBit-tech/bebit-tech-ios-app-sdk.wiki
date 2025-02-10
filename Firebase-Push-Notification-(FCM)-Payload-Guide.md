@@ -2,7 +2,7 @@
 
 Firebase SDK supports displaying images in push notifications. The app must specifically handle image url to display an image in the notification.
 
-Before testing, make sure you have already setup the image_url key/value in omnisegment app push template page.
+Before testing, make sure you have already setup the `image_url` key/value in omnisegment app push template page.
 
 iOS requires using UNNotificationServiceExtension to download and display images.
 
