@@ -154,8 +154,14 @@ OmniSegment.enableDebugLogs(false)
 ```
 
 ## Integrate OmniSegment SDK with webview pages
-Add the addOmniSegmentContentController to the WKWebViewConfiguration. This ensures that events within webview pages are tracked by the SDK.
+To ensure that events within webview pages are tracked by the SDK, you need to add the OmniSegment content controller to your WKWebViewConfiguration.
 
+###### Objective-C
+```Objective-C
+[OSGWebViewConfigurationExtension addOmniSegmentContentController:configuration];
+```
+
+###### swift 
 ```swift
 func makeUIView(context: Context) -> WKWebView {
     let webViewConfiguration = WKWebViewConfiguration()
@@ -166,4 +172,4 @@ func makeUIView(context: Context) -> WKWebView {
 }
 
 ``` 
-This step is essential for apps with webview pages, allowing for unified event tracking within the SDK.
+This integration ensures proper event tracking within webview pages through the SDK.
