@@ -152,6 +152,18 @@ OmniSegment.enableDebugLogs()
 OmniSegment.enableDebugLogs(true)
 OmniSegment.enableDebugLogs(false)
 ```
+> [!NOTE]
+> Ensure “Run” Uses Debug Configuration
+Make sure the Run configuration is set to Debug in Xcode:
+1.	Open Xcode.
+2.	Go to Product → Scheme → Edit Scheme.
+3.	In the Run section, ensure that Build Configuration is set to Debug.
+4.	Check that the Debug executable option is enabled.
+5.	Confirm that your Build Settings include a DEBUG preprocessor macro.
+
+
+<img width="922" alt="截圖 2025-02-17 上午10 50 48" src="https://github.com/user-attachments/assets/f1fc6422-16fa-47c1-88ce-3f15dcab9d58" />
+
 
 ## Integrate OmniSegment SDK with webview pages
 To ensure that events within webview pages are tracked by the SDK, you need to add the OmniSegment content controller to your WKWebViewConfiguration.
