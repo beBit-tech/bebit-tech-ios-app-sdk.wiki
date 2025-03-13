@@ -1,4 +1,11 @@
+
 ##  OmniSegment SDK Integration Guide
+
+
+> [!IMPORTANT]
+> iOS SDK now has a minimum supported version of iOS 12 (it will not crash on iOS 12), but iOS 13 and above (including 13) are required for proper event tracking and popup functionality.
+
+
 
 This guide explains where and when each method should be used, along with a sequence diagram that visualizes the overall flow.
 
