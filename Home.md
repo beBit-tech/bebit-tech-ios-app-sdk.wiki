@@ -1,5 +1,5 @@
 
-##  OmniSegment SDK Integration Guide
+##  iOS SDK Integration Guide
 
 
 > [!IMPORTANT]
