@@ -1,5 +1,4 @@
 
-The OmniSegment for iOS library is compatible with iOS 13 and later versions.
 
 ## Step 1 - Install OmniSegment
 
