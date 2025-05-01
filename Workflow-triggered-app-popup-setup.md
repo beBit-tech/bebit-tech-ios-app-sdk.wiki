@@ -7,9 +7,29 @@ This guide explains how to use the app push mechanism to trigger app popups base
 
 ## Setup
 
-To handle incoming push notifications and trigger app popups, integrate the following code into the userNotificationCenter(_:willPresent:withCompletionHandler:) method of your UNUserNotificationCenterDelegate implementation.
+To handle incoming push notifications and trigger app popups, you would need to do some setup for you app
+
+
+### 1. Enable remote notification
+
+In order to receive the silent message from firebase, you will need to enable background remote notification for you app
+<img width="716" alt="Screenshot 2025-05-01 at 10 48 10 AM" src="https://github.com/user-attachments/assets/c02bd9df-4744-4073-9fd1-4785a3d4da39" />
+
+
+### 2. To customize the remote notification behavior, you will need to disable `FirebaseAppDelegateProxyEnabled`
+
+Add below into you `Info.plist`
+
+```
+<key>FirebaseAppDelegateProxyEnabled</key>
+<false />
+```
+
+### 3. Add customize behavior for you notification
+
 
 ```swift
+// For normal notification
 func userNotificationCenter(
     _ center: UNUserNotificationCenter,
     willPresent notification: UNNotification,
@@ -30,5 +50,22 @@ func userNotificationCenter(
         completionHandler([.alert, .sound, .badge])
     }
 }
+
+
+// For silent notification
+func application(
+    _: UIApplication,
+    didReceiveRemoteNotification userInfo: [AnyHashable: Any],
+    fetchCompletionHandler completionHandler: @escaping (UIBackgroundFetchResult) -> Void
+) {
+    // Check if 'omnisegment_data' exists in userInfo
+    if let omnisegmentData = userInfo["omnisegment_data"] {
+        // Handle the notification using OmniSegment
+        OmniSegment.handleNotification(userInfo: userInfo)
+    }
+    // Complete this silent notification handler
+    completionHandler(.newData)
+}
+
 
 ```
