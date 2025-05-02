@@ -25,7 +25,7 @@ Add below into you `Info.plist`
 <false />
 ```
 
-### 3. What you would need to to after set `FirebaseAppDelegateProxyEnabled` to false
+### 3. What you would need to do after set `FirebaseAppDelegateProxyEnabled` to false
 
 - Add APNs Token Forwarding:
 ```
