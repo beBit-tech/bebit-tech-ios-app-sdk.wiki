@@ -25,10 +25,42 @@ Add below into you `Info.plist`
 <false />
 ```
 
-### 3. Add customize behavior for you notification
+### 3. What you would need to to after set `FirebaseAppDelegateProxyEnabled` to false
+
+- Add APNs Token Forwarding:
+```
+func application(_ application: UIApplication, didRegisterForRemoteNotificationsWithDeviceToken deviceToken: Data) {
+    Messaging.messaging().apnsToken = deviceToken
+}
+```
+- Handle FCM Token Updates:
+```
+func messaging(_ messaging: Messaging, didReceiveRegistrationToken fcmToken: String?) {
+    print("📲 FCM Token: \(fcmToken ?? "")")
+    // Send to your server if needed
+}
+```
+- Register for Push Notifications:
+```
+UNUserNotificationCenter.current().delegate = self
+UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .badge, .sound]) { granted, _ in
+    if granted {
+        DispatchQueue.main.async {
+            UIApplication.shared.registerForRemoteNotifications()
+        }
+    }
+}
+```
+
+### 4. Add customize behavior for you notification
 
 
 ```swift
+func application(_: UIApplication, didRegisterForRemoteNotificationsWithDeviceToken deviceToken: Data) {
+    Messaging.messaging().apnsToken = deviceToken
+}
+
+
 // For normal notification
 func userNotificationCenter(
     _ center: UNUserNotificationCenter,
