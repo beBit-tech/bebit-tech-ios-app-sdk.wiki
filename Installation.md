@@ -2,19 +2,30 @@
 
 ## Step 1 - Install OmniSegment
 
-#### Swift Installation
+### Swift Installation
 
+#### Swift Package Manager
 
 Add the following dependency to your Package.swift file:
 
+##### swift
 
-###### swift
 ```swift
 .package(url: "https://github.com/beBit-tech/bebit-tech-ios-app-sdk", from: "0.0.1")
 ```
 
+#### CocoaPods
 
-#### Objective-C Installation
+Add the following to you Podfile:
+
+```objc
+target 'YourAppTargetName' do
+  pod 'bebit-tech-ios-app-sdk', :git => 'https://github.com/beBit-tech/bebit-tech-ios-app-sdk.git', :tag => '0.0.1'
+end
+```
+
+
+### Objective-C Installation
 
 Add the following to your Podfile:
 ###### Objective-C
