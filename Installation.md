@@ -20,7 +20,7 @@ Add the following to you Podfile:
 
 ```objc
 target 'YourAppTargetName' do
-  pod 'bebit-tech-ios-app-sdk', :git => 'https://github.com/beBit-tech/bebit-tech-ios-app-sdk.git', :tag => '0.0.1'
+  pod 'OmniSegmentKit', '0.0.1'
 end
 ```
 
