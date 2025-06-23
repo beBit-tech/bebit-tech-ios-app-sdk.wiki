@@ -1,4 +1,4 @@
-# Line 倒轉開啟 App 帳號綁定
+# Line 導轉開啟 App 帳號綁定
 
 ## Web 端流程
 
