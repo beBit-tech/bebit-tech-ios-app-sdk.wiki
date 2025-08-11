@@ -108,6 +108,7 @@ let customEvent = OSGEvent.custom(action: "...", value: "...")
 | Product Impression    | productImpression(\_ products: [`OSGProduct`](#osgproduct-properties))                                 |||
 | Product Click         | productClicked(\_ products: [`OSGProduct`](#osgproduct-properties))                                    |||
 | Add to Cart           | addToCart(\_ products: [`OSGProduct`](#osgproduct-properties))                                         |||
+| Add to Wishlist       | addToWishlist(\_ products: [`OSGProduct`](#osgproduct-properties))                                     |||
 | Remove from Cart      | removeFromCart(\_ products: [`OSGProduct`](#osgproduct-properties))                                    |||
 | Checkout              | checkout(\_ products: [`OSGProduct`](#osgproduct-properties))                                          |||
 | Purchase              | purchase(\_ transactionId: `String`, revenue: `Int`, products: [`OSGProduct`](#osgproduct-properties)) |||
