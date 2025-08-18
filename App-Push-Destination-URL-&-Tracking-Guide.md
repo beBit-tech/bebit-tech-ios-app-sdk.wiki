@@ -19,9 +19,9 @@ OmniSegment.handleNotification(userInfo: userInfo, isUserClicked: true)
 ### Example
 
 ```swift
-    private func handleNotification(_ userInfo: [AnyHashable: Any]) {
-        OmniSegment.handleNotification(userInfo: userInfo, isUserClicked: true)
-    }
+private func handleNotification(_ userInfo: [AnyHashable: Any]) {
+    OmniSegment.handleNotification(userInfo: userInfo, isUserClicked: true)
+}
 ```
 
 ## For Versions Below 1.0.10
