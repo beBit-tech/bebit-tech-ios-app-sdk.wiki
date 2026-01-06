@@ -39,7 +39,7 @@ OmniSegment.setDeviceId("deviceId")
 > In our system, deviceId is referred to as cid. Before a user logs in, cid is used to ensure that all events triggered by the user are recorded in our system. This is particularly useful for maintaining user event tracking continuity prior to authentication.
 
 > [!WARNING]
-> By default, this SDK use `IDFA` as cid on ios device for events. But if user disable tracking permission on the app, `IDFA` will be 000, and we will prevent to send the event if cid is 000. To avoid this, recommend to set your own cid by using `setDeviceId`
+> By default, this SDK use `IDFA` as cid on ios device for events. But if user disable tracking permission on the app, `IDFA` will be 000, and we will prevent to receive the event if cid is 000. To avoid this, recommend to set your own cid by using `setDeviceId`
 
 
 
