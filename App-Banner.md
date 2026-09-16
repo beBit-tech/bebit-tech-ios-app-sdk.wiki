@@ -15,6 +15,62 @@ Make sure that:
 
 `pageKey` and `bannerKey` identify the banner to request. The SDK does not create a view or insert content into a WebView.
 
+## Banner content
+
+`delivery.contentJSON` is a JSON string containing only `PAYLOAD.data.options.content` from the selected banner. It does not contain the complete `/get-web-popup` response.
+
+A card banner can look like this:
+
+```json
+{
+  "type": "card",
+  "card": {
+    "device": "mobile",
+    "image": {
+      "enabled": false,
+      "customRatio": {}
+    },
+    "image_src": null,
+    "title": {
+      "enabled": false,
+      "text": "Banner title"
+    },
+    "description": {
+      "enabled": true,
+      "text": "Banner description",
+      "color": "#262626",
+      "fontSize": 14,
+      "textAlign": "left"
+    },
+    "ctaButton": {
+      "enabled": true,
+      "text": "Learn more",
+      "style": "text",
+      "color": "#10A1B5",
+      "fontSize": 14,
+      "textAlign": "left"
+    },
+    "appearance": {
+      "topMargin": 16,
+      "bottomMargin": 16,
+      "backgroundColor": "#f5f9fb",
+      "borderRadiusTopLeft": 12,
+      "borderRadiusTopRight": 12,
+      "borderRadiusBottomLeft": 12,
+      "borderRadiusBottomRight": 12
+    },
+    "closeButton": {
+      "enabled": true,
+      "size": 20,
+      "color": "#C8C8C8"
+    },
+    "redirectUrl": "https://example.com"
+  }
+}
+```
+
+Use the top-level `type` to select the renderer. For each optional block, check `enabled` before rendering it and handle missing or `null` values safely. The available fields may vary with the banner configuration, so the app should ignore fields it does not use.
+
 ## Request and display a banner
 
 Keep the returned request while the screen needs the result. Keep the delivery while the displayed banner can still be clicked or closed.
