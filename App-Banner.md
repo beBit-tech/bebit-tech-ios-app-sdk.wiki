@@ -9,11 +9,13 @@ App Banner returns the selected banner content as JSON. Your app is responsible 
 
 Make sure that:
 
-- OmniSegmentKit is installed and initialized.
+- OmniSegmentKit is installed and initialized with your API key and iOS TID.
 - You have received the `pageKey` and `bannerKey` configured for the banner.
 - Your app can display the banner's image or video content.
 
-`pageKey` and `bannerKey` identify the banner to request. The SDK does not create a view or insert content into a WebView.
+`pageKey` identifies the current app screen. `bannerKey` identifies the banner on that screen. Both values must be non-empty and match the values configured in OmniSegment.
+
+The SDK does not create a view or insert content into a WebView.
 
 ## Banner content
 
@@ -59,12 +61,14 @@ Use the top-level `type` to select the banner renderer. The media source in `ima
 - When the media source `type` is `video`, render its `url` with a video player.
 - Otherwise, render the `url` as an image. Image data may not include a `type`.
 - Do not load the media when `image.enabled` is `false`.
+- Handle media loading failures without blocking the banner's remaining content.
+- Stop and release video playback when the banner or screen is removed.
 
 For each optional block, check `enabled` before rendering it and handle missing or `null` values safely. The available fields may vary with the banner configuration, so the app should ignore fields it does not use.
 
 ## Request and display a banner
 
-Keep the returned request while the screen needs the result. Keep the delivery while the displayed banner can still be clicked or closed.
+The callback is asynchronous and runs on the main thread. Keep the returned request while the screen needs the result. Keep the delivery while the displayed banner can still be clicked or closed.
 
 ```swift
 import OmniSegmentKit
@@ -130,15 +134,17 @@ final class HomeViewController: UIViewController {
 }
 ```
 
+`renderBanner`, `hideBanner`, and `handleBannerError` are placeholders for your app's UI code; they are not SDK methods.
+
 Call `reportDisplayed()` only after the banner is actually visible. Call `reportClicked()` and `reportClosed()` when those actions occur. Each method is safe to call more than once for the same delivery.
 
 ## Result status
 
-| Status | Meaning | Recommended handling |
-| --- | --- | --- |
-| `content` | Banner content is available in `delivery.contentJSON`. | Parse the JSON, render the banner, and report its lifecycle events. |
-| `noContent` | No eligible banner is available. This is not an error. | Hide the banner or leave the area empty. |
-| `failed` | The request could not be completed. | Hide the banner and inspect `result.error?.code`. |
+| Status | `delivery` | `error` | Recommended handling |
+| --- | --- | --- | --- |
+| `content` | Present | `nil` | Parse `delivery.contentJSON`, render the banner, and report its lifecycle events. |
+| `noContent` | `nil` | `nil` | Hide the banner or leave the area empty. This is not an error. |
+| `failed` | `nil` | Present | Hide the banner and inspect `result.error?.code`. |
 
 ## Error codes
 
