@@ -26,9 +26,14 @@ A card banner can look like this:
   "type": "card",
   "card": {
     "image": {
-      "enabled": false
+      "enabled": true
     },
-    "image_src": null,
+    "image_src": [
+      {
+        "url": "https://cdn.example.com/banner.mp4",
+        "type": "video"
+      }
+    ],
     "title": {
       "enabled": true,
       "text": "Banner title"
@@ -49,7 +54,13 @@ A card banner can look like this:
 }
 ```
 
-Use the top-level `type` to select the renderer. For each optional block, check `enabled` before rendering it and handle missing or `null` values safely. The available fields may vary with the banner configuration, so the app should ignore fields it does not use.
+Use the top-level `type` to select the banner renderer. The `image_src` name is retained for compatibility, but its media source can be either an image or a video:
+
+- When the media source `type` is `video`, render its `url` with a video player.
+- Otherwise, render the `url` as an image. Older image data may not include a `type`.
+- Do not load the media when `image.enabled` is `false`.
+
+For each optional block, check `enabled` before rendering it and handle missing or `null` values safely. The available fields may vary with the banner configuration, so the app should ignore fields it does not use.
 
 ## Request and display a banner
 
