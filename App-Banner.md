@@ -10,10 +10,10 @@ App Banner is a **Data Only** API. OmniSegment selects the eligible banner and r
 Make sure that:
 
 - OmniSegmentKit is installed and initialized.
-- You have received the `pageKey` and `bannerKey` configured for the placement.
+- You have received the `pageKey` and `bannerKey` configured for the banner.
 - Your app supports the agreed JSON content schema.
 
-`pageKey` and `bannerKey` identify a logical placement. The SDK does not create a view or insert content into a WebView.
+`pageKey` and `bannerKey` identify the banner to request. The SDK does not create a view or insert content into a WebView.
 
 ## Request and display a banner
 
@@ -90,8 +90,8 @@ Call `reportDisplayed()` only after the banner is actually visible. Call `report
 | Status | Meaning | Recommended handling |
 | --- | --- | --- |
 | `content` | Banner content is available in `delivery.contentJSON`. | Parse the JSON, render the banner, and report its lifecycle events. |
-| `noContent` | No eligible banner is available. This is not an error. | Hide or leave the placement empty. |
-| `failed` | The request could not be completed. | Hide the placement and inspect `result.error?.code`. |
+| `noContent` | No eligible banner is available. This is not an error. | Hide the banner or leave the area empty. |
+| `failed` | The request could not be completed. | Hide the banner and inspect `result.error?.code`. |
 
 ## Error codes
 

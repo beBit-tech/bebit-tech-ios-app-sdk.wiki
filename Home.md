@@ -75,7 +75,7 @@ If your app includes a WebView and you need to track events within it:
   - **Purpose:** Updates the current page context so that popups know the current page name.
 
 - **[Integrate App Banner](https://github.com/beBit-tech/bebit-tech-ios-app-sdk/wiki/App-Banner)**
-  - **When:** When the app needs to request and render an App Banner in a native placement
+  - **When:** When the app needs to request and render an App Banner
   - **Purpose:** Requests eligible banner content and reports display, click, and close events.
 
 
