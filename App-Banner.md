@@ -25,44 +25,24 @@ A card banner can look like this:
 {
   "type": "card",
   "card": {
-    "device": "mobile",
     "image": {
-      "enabled": false,
-      "customRatio": {}
+      "enabled": false
     },
     "image_src": null,
     "title": {
-      "enabled": false,
+      "enabled": true,
       "text": "Banner title"
     },
     "description": {
       "enabled": true,
-      "text": "Banner description",
-      "color": "#262626",
-      "fontSize": 14,
-      "textAlign": "left"
+      "text": "Banner description"
     },
     "ctaButton": {
       "enabled": true,
-      "text": "Learn more",
-      "style": "text",
-      "color": "#10A1B5",
-      "fontSize": 14,
-      "textAlign": "left"
-    },
-    "appearance": {
-      "topMargin": 16,
-      "bottomMargin": 16,
-      "backgroundColor": "#f5f9fb",
-      "borderRadiusTopLeft": 12,
-      "borderRadiusTopRight": 12,
-      "borderRadiusBottomLeft": 12,
-      "borderRadiusBottomRight": 12
+      "text": "Learn more"
     },
     "closeButton": {
-      "enabled": true,
-      "size": 20,
-      "color": "#C8C8C8"
+      "enabled": true
     },
     "redirectUrl": "https://example.com"
   }
