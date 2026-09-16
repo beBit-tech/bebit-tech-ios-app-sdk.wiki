@@ -1,6 +1,6 @@
 # App Banner integration
 
-App Banner is a **Data Only** API. OmniSegment selects the eligible banner and returns its content as JSON. Your app is responsible for parsing the JSON and rendering the native UI.
+App Banner returns the selected banner content as JSON. Your app is responsible for parsing the JSON and rendering the native UI.
 
 > [!IMPORTANT]
 > App Banner requires OmniSegmentKit 1.1.0 or later and iOS 13 or later.
@@ -11,13 +11,13 @@ Make sure that:
 
 - OmniSegmentKit is installed and initialized.
 - You have received the `pageKey` and `bannerKey` configured for the banner.
-- Your app supports the agreed JSON content schema.
+- Your app can display the banner's image or video content.
 
 `pageKey` and `bannerKey` identify the banner to request. The SDK does not create a view or insert content into a WebView.
 
 ## Banner content
 
-`delivery.contentJSON` is a JSON string containing only `PAYLOAD.data.options.content` from the selected banner. It does not contain the complete `/get-web-popup` response.
+`delivery.contentJSON` contains the selected banner content as a JSON string.
 
 A card banner can look like this:
 
@@ -54,10 +54,10 @@ A card banner can look like this:
 }
 ```
 
-Use the top-level `type` to select the banner renderer. The `image_src` name is retained for compatibility, but its media source can be either an image or a video:
+Use the top-level `type` to select the banner renderer. The media source in `image_src` can be either an image or a video:
 
 - When the media source `type` is `video`, render its `url` with a video player.
-- Otherwise, render the `url` as an image. Older image data may not include a `type`.
+- Otherwise, render the `url` as an image. Image data may not include a `type`.
 - Do not load the media when `image.enabled` is `false`.
 
 For each optional block, check `enabled` before rendering it and handle missing or `null` values safely. The available fields may vary with the banner configuration, so the app should ignore fields it does not use.
@@ -147,9 +147,9 @@ Call `reportDisplayed()` only after the banner is actually visible. Call `report
 | `invalidArgument` | `pageKey` or `bannerKey` is empty or contains only whitespace. |
 | `notInitialized` | `OmniSegment.initialize` has not been called. |
 | `network` | A network request failed. |
-| `timedOut` | The request did not finish within the SDK deadline. |
-| `invalidContent` | The returned content does not match the expected JSON contract. |
-| `internal` | An internal SDK or App Banner service error occurred. |
+| `timedOut` | The request took too long to complete. |
+| `invalidContent` | The returned content could not be parsed. |
+| `internal` | An unexpected error occurred. |
 
 ## Cancellation
 
