@@ -106,12 +106,26 @@ private func attemptLogout() {
 - (IBAction)registerButtonPressed:(id)sender {
     // Track completeRegistration event
     NSDictionary *label = @{
-        @"email": @"renee.wei@bebit-tech.com",
+        @"email": @"user@example.com",
         @"regType": @"google"
     };
     OSGEvent *event = [OSGEvent completeRegistrationWithLabel:label];
     event.location = @"login_page";
     event.locationTitle = @"login_page";
+    [OmniSegment trackEvent:event];
+}
+```
+
+- Tracking when Email is optional:
+```Objective-C
+- (IBAction)registerButtonPressed:(id)sender {
+    NSMutableDictionary *label = [NSMutableDictionary dictionary];
+    if (email.length > 0) {
+        label[@"email"] = email;
+    }
+    OSGEvent *event = [OSGEvent completeRegistrationWithLabel:label];
+    event.location = @"RegistrationPage";
+    event.locationTitle = @"Registration";
     [OmniSegment trackEvent:event];
 }
 ```
@@ -144,15 +158,35 @@ private func attemptRegistration() {
         DispatchQueue.main.asyncAfter(deadline: .now() + 1) {
             isShowingLoader = false
                     
-            var event = OSGEvent.completeRegistration(label: ["regeType": regeType])
+            var event = OSGEvent.completeRegistration(label: ["regType": regType])
             event.location = "RegistrationPage"
             event.locationTitle = "SweaterApp Registration"
             OmniSegment.trackEvent(event)
         }
     }
 ```
+- Tracking when Email is optional:
+```swift
+import SwiftUI
+import OmniSegment
+
+private func attemptRegistration() {
+        var label: [String: Any] = [:]
+        if !email.isEmpty {
+            label["email"] = email
+        }
+
+        let event = OSGEvent.completeRegistration(label: label)
+        event.location = "RegistrationPage"
+        event.locationTitle = "SweaterApp Registration"
+        OmniSegment.trackEvent(event)
+    }
+```
 ### Explanation
-- The label dictionary can include various keys like `email` or `regeType`. These keys can be customized based on the data you want to track.
+- Every key in `label` is optional. Include a key only when you have a value for it.
+- OmniSegment writes these keys to the customer profile: `email`, `regType`, `gender`, `birthdayYear`, `city`, `first_name`, `last_name`. `phone` is not accepted; import it with member data.
+- If you have no values, pass an empty dictionary.
+- Send this event once, when the registration completes.
 ### Browsing history
 - You can find the incoming data in OmniSegment under the customer page, in the corresponding user details, and browsing history.
 
