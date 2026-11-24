@@ -92,7 +92,7 @@ NSString *currentDate = [dateFormatter stringFromDate:[NSDate date]];
     
 NSDictionary *eventData = @{
     @"ClickDate": currentDate,
-    @"EmailEvent": @"renee.wei@bebit-tech.com",
+    @"EmailEvent": @"user@example.com",
     @"CampaignName": @"bebit"
 };
     

@@ -821,7 +821,7 @@ Please ensure the custom event predefined in OmniSegment as per the guidelines o
     
     NSDictionary *eventData = @{
         @"ClickDate": currentDate,
-        @"EmailEvent": @"renee.wei@bebit-tech.com",
+        @"EmailEvent": @"user@example.com",
         @"CampaignName": @"bebit"
     };
     
@@ -844,11 +844,11 @@ Please ensure the custom event predefined in OmniSegment as per the guidelines o
 ToolbarItem(placement: .navigationBarTrailing) {
     Button(action: {
                         
-      let cutomEvent = OSGEvent.custom(action: "SubscriptionEmail", value: "renee.wei@bebit-tech.com")
-      cutomEvent.location = "CartView"
-      cutomEvent.locationTitle = "SweaterApp Cart"
+      let customEvent = OSGEvent.custom(action: "SubscriptionEmail", value: "user@example.com")
+      customEvent.location = "CartView"
+      customEvent.locationTitle = "SweaterApp Cart"
                         
-      OmniSegment.trackEvent(cutomEvent)
+      OmniSegment.trackEvent(customEvent)
     }) {
        Image(systemName: "bell")
          .imageScale(.large)
