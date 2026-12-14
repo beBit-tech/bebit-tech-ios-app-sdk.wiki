@@ -18,8 +18,9 @@ This guide explains where and when each method should be used, along with a sequ
   - **Purpose:** Helps during development and debugging by logging the SDK’s internal processes and the payloads being sent.
 
 - **[Initialize SDK](https://github.com/beBit-tech/bebit-tech-ios-app-sdk/wiki/Installation#step-2---initialize-omnisegment)**  
-  - **When:** After enabling debug logs and before triggering any events with `trackEvent`  
+  - **When:** After enabling debug logs, on the first line of `application(_:didFinishLaunchingWithOptions:)`, and before any call to `trackEvent`, `login`, or `logout`  
   - **Purpose:** Sets up the SDK with your API key and iOS TID.
+  - **Warning:** The server rejects an event that the app sends before initialization with HTTP 403, and the SDK does not send the event again.
 
 
 ### 2. Override Default App and Device Information

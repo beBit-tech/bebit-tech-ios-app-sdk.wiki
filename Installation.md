@@ -72,7 +72,7 @@ pod '...'
 
 ## Step 2 - Initialize OmniSegment
 
-To import the OmniSegment library and initialize it, add the following code to your application delegate:
+Call `OmniSegment.initialize` on the first line of `application(_:didFinishLaunchingWithOptions:)` in your application delegate.
 
 ###### Swift
 
@@ -81,6 +81,8 @@ import OmniSegmentKit
 
 func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
     OmniSegment.initialize("YOUR_API_KEY", tid: "YOUR_iOS_TID")
+    // Other launch code, including any trackEvent call, goes after this line.
+    return true
 }
 ```
 
@@ -91,27 +93,40 @@ func application(_ application: UIApplication, didFinishLaunchingWithOptions lau
 
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
     [OmniSegment initialize:@"YOUR_API_KEY" withTid:@"YOUR_iOS_TID"];
+    // Other launch code, including any trackEvent call, goes after this line.
+    return YES;
 }
 ```
 
-If your app is using a UISceneDelegate, ensure that you include your OmniSegment initialization code in the `SceneDelegate`.
+> [!WARNING]
+> Call `OmniSegment.initialize` before `OmniSegment.trackEvent`, `OmniSegment.login`, and `OmniSegment.logout`. `login` and `logout` each send an event.
+>
+> An event that the app sends before `OmniSegment.initialize` has an empty `tid` and an empty API key. The OmniSegment server rejects the event with HTTP 403. The SDK does not send the event again, so the event is lost.
 
-###### Swift
+Follow these rules to keep the call order correct:
+
+- Call `OmniSegment.initialize` synchronously. Do not put the call inside `Task`, `DispatchQueue.async`, or a completion handler, such as the callback of a remote config request or a login request.
+- If your app uses a `UISceneDelegate`, keep `OmniSegment.initialize` in the application delegate. `scene(_:willConnectTo:options:)` runs after `application(_:didFinishLaunchingWithOptions:)`, so an event that the application delegate sends is rejected.
+- If your app uses the SwiftUI `App` lifecycle without an application delegate, call `OmniSegment.initialize` in the `init()` of your `App` struct.
+
+###### Swift (SwiftUI)
 
 ```swift
 import OmniSegmentKit
+import SwiftUI
 
-func scene(_ scene: UIScene, willConnectTo session: UISceneSession, options connectionOptions: UIScene.ConnectionOptions) {
-    OmniSegment.initialize("YOUR_API_KEY", tid: "YOUR_iOS_TID")
+@main
+struct YourApp: App {
+    init() {
+        OmniSegment.initialize("YOUR_API_KEY", tid: "YOUR_iOS_TID")
+    }
+
+    var body: some Scene {
+        WindowGroup {
+            ContentView()
+        }
+    }
 }
 ```
 
-###### Objective-C
-
-```objc
-#import <OmniSegmentKit/OmniSegmentKit-Swift.h>
-
-- (void)scene:(UIScene )scene willConnectToSession:(UISceneSession )session options:(UISceneConnectionOptions )connectionOptions {
-  [OmniSegment initialize:@"YOUR_API_KEY" withTid:@"YOUR_iOS_TID"];
-}
-```
+To check the call order, call `OmniSegment.enableDebugLogs()` before `OmniSegment.initialize`, then start the app from a terminated state. If the Xcode console prints `Send event to server failed, statusCode: 403`, an event was sent before `OmniSegment.initialize`.
