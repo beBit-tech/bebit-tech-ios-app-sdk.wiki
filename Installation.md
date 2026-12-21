@@ -16,13 +16,22 @@ Add the following dependency to your Package.swift file:
 
 #### CocoaPods
 
-Add the following to you Podfile:
+> [!IMPORTANT]
+> CocoaPods Trunk stopped accepting new versions on 2026-12-02. `pod 'OmniSegmentKit', '<version>'` installs version 1.1.1 or earlier. `pod update` does not report an error and does not install a newer version.
 
-```objc
+To install a version later than 1.1.1, point the pod at the Git tag of the version. Add the following to your Podfile:
+
+```ruby
 target 'YourAppTargetName' do
-  pod 'OmniSegmentKit', '0.0.1'
+  use_frameworks!
+
+  pod 'OmniSegmentKit', :git => 'https://github.com/beBit-tech/bebit-tech-ios-app-sdk.git', :tag => '1.1.2-beta.0'
 end
 ```
+
+Then run `pod install`.
+
+To upgrade, change the `:tag` value to the new version, then run `pod install`. The available versions are on the [Releases page](https://github.com/beBit-tech/bebit-tech-ios-app-sdk/releases).
 
 
 ### Objective-C Installation
@@ -33,8 +42,7 @@ Add the following to your Podfile:
 target 'ObjcApp' do
   use_frameworks!
   
-  # Specify version 1.0.2-beta.0
-  pod 'OmniSegmentKit', '1.0.2-beta.0'
+  pod 'OmniSegmentKit', :git => 'https://github.com/beBit-tech/bebit-tech-ios-app-sdk.git', :tag => '1.1.2-beta.0'
   
   target 'ObjcAppTests' do
     inherit! :search_paths
